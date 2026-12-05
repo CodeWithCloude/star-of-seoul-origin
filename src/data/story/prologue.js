@@ -1,16 +1,17 @@
 // Chapter 1 opening. Row format is explained in index.js.
 export default {
   prologue: [
-    { bg: 'station', bgm: 'calm' },
+    { bg: 'station', bgm: 'calm', look: { me: 'winter' } },
     ['', 'โซล สามทุ่มกว่า ลมต้นฤดูใบไม้ผลิยังเย็นจนต้องซุกมือไว้ในกระเป๋าเสื้อ', 'Seoul, a little past nine at night. The early spring wind is still cold enough to keep my hands in my pockets.'],
     ['', 'กระเป๋าหนึ่งใบ จดหมายตอบรับหนึ่งฉบับ และความฝันที่ใหญ่เกินตัว', 'One suitcase, one acceptance letter, and a dream far too big for me.'],
-    ['me', 'ลูเมนเอนเตอร์เทนเมนต์… ที่นี่สินะ', 'Lumen Entertainment… so this is the place.'],
+    ['me', 'ลูเมนเอนเตอร์เทนเมนต์… ที่นี่สินะ', 'Lumen Entertainment… so this is the place.', { look: 'winter-determined' }],
     { bg: 'agency' },
     ['baek', 'เธอคือ {name} เด็กที่ผ่านออดิชันรอบสุดท้ายสินะ ยินดีต้อนรับสู่ลูเมน', 'You must be {name}, the one who passed the final audition. Welcome to Lumen.'],
     ['baek', 'ฉันจะพูดตรง ๆ อีกห้าวันมีการประเมินประจำเดือน คนที่ผ่านจะได้เข้า “โปรเจกต์ ORIGIN” ทีมเดบิวต์ทีมแรกของค่าย', 'I will be direct. The monthly evaluation is in five days. Whoever passes joins “Project ORIGIN”, this agency\'s first debut team.'],
     ['baek', 'คนอื่นซ้อมกันมาเป็นปี เธอมีห้าวัน จะใช้มันยังไงก็เรื่องของเธอ', 'The others have trained for years. You have five days. How you spend them is up to you.'],
-    { bg: 'studioNight' },
+    { bg: 'yunaDance' },
     ['', 'ห้องซ้อมกระจกเต็มผนัง มีคนหนึ่งยังเต้นอยู่คนเดียว ทุกจังหวะคมเหมือนถูกวัดด้วยไม้บรรทัด', 'A practice room walled with mirrors. One person is still dancing alone, every beat sharp as if measured with a ruler.'],
+    { bg: 'studioNight' },
     ['yuna', '…เด็กใหม่เหรอ', '…The new kid?'],
     ['yuna', 'ฉันซอ ยูนา ฝึกที่นี่มาห้าปี อย่ามาเกะกะตอนประเมินก็พอ', 'Seo Yuna. I have trained here for five years. Just stay out of my way at the evaluation.'],
     { choice: [
@@ -32,11 +33,11 @@ export default {
     { game: 'rhythm', song: 'origin', secs: 24, diff: 'easy', gain: { dance: [0, 1, 2, 3] } },
     ['kang', 'ไม่เลว หูดี ที่เหลือคือร่างกายต้องตามให้ทัน', 'Not bad. Good ears. Now your body has to catch up.', { if: g => g.last.grade >= 2 }],
     ['kang', 'ยังห่างไกล แต่ห้าวันเปลี่ยนคนได้ ถ้าไม่หนี', 'A long way to go. But five days can change a person, if they don\'t run.', { if: g => g.last.grade < 2 }],
-    { bg: 'dorm' },
-    ['jiwoo', 'เธอคือรูมเมตใหม่ใช่ไหม! ฉันฮัน จีอู! ในที่สุดก็ไม่ต้องนอนคนเดียวแล้ว', 'You\'re my new roommate, right? I\'m Han Jiwoo! Finally, I don\'t have to sleep alone!'],
-    ['jiwoo', 'แถวนี้มีที่ให้ไปเยอะเลย ห้องซ้อม ห้องร้องเพลง ร้านสะดวกซื้อที่รับพาร์ตไทม์ แล้วก็ริมแม่น้ำฮัน', 'There\'s plenty to do around here. The dance studio, the vocal room, a convenience store that hires part-timers, and the Han riverside.'],
+    { bg: 'dorm', look: { me: 'home' } },
+    ['jiwoo', 'เธอคือรูมเมตใหม่ใช่ไหม! ฉันฮัน จีอู! ในที่สุดก็ไม่ต้องนอนคนเดียวแล้ว', 'You\'re my new roommate, right? I\'m Han Jiwoo! Finally, I don\'t have to sleep alone!', { look: 'home-laugh' }],
+    ['jiwoo', 'แถวนี้มีที่ให้ไปเยอะเลย ห้องซ้อม ห้องร้องเพลง ร้านสะดวกซื้อที่รับพาร์ตไทม์ แล้วก็ริมแม่น้ำฮัน', 'There\'s plenty to do around here. The dance studio, the vocal room, a convenience store that hires part-timers, and the Han riverside.', { look: 'home-smile' }],
     ['jiwoo', 'วันหนึ่งเราไปได้สองที่ บ่ายกับค่ำ บางที่เปิดแค่บางช่วง ดูสีบนแผนที่เอานะ ที่สว่างคือเข้าได้', 'We get two outings a day, afternoon and evening. Some places only open part of the day. Check the colours on the map: bright means open.'],
-    ['jiwoo', 'เลือกดี ๆ ล่ะ ห้าวันสั้นกว่าที่คิด', 'Choose well. Five days is shorter than it sounds.'],
+    ['jiwoo', 'เลือกดี ๆ ล่ะ ห้าวันสั้นกว่าที่คิด', 'Choose well. Five days is shorter than it sounds.', { look: 'home-determined' }],
     { end: 'map' },
   ],
 };

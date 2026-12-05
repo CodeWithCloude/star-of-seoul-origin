@@ -35,12 +35,14 @@ const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(f => (f.isDire
 const root = new URL('../src', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 for (const f of walk(root)) for (const m of readFileSync(f, 'utf8').matchAll(/\bt\('([\w.]+)'\s*[,)]/g)) need.add(m[1]);
 
+const here = f => existsSync(new URL('../' + f, import.meta.url));
 for (const [id, steps] of Object.entries(SCENES)) {
   const labels = new Set(steps.filter(s => s.label).map(s => s.label));
   const jump = (to, at) => { if (!labels.has(to)) bad.push(`scene ${id} step ${at}: no label "${to}"`); };
   if (!steps.some(s => s.end)) bad.push(`scene ${id}: never ends`);
   steps.forEach((s, i) => {
     if (s.line && s.who && s.who !== 'me' && !CAST[s.who]) bad.push(`scene ${id} step ${i}: unknown speaker "${s.who}"`);
+    for (const [who, look] of Object.entries(s.line ? (s.look ? { [s.who || 'me']: s.look } : {}) : s.look || {})) if (!here(`assets/img/ch-${who}-${look}.webp`)) bad.push(`scene ${id} step ${i}: no picture ch-${who}-${look}.webp`);
     if (s.goto) jump(s.goto, i);
     if (s.bgm && !BGM[s.bgm]) bad.push(`scene ${id} step ${i}: unknown music "${s.bgm}"`);
     if (s.game === 'rhythm' && !CHARTS[s.song]) bad.push(`scene ${id} step ${i}: unknown song "${s.song}"`);
@@ -50,8 +52,7 @@ for (const [id, steps] of Object.entries(SCENES)) {
 for (const p of PLACES) for (const g of [{ slot: 0, day: 1, flags: {}, visits: { [p.id]: 1 } }, { slot: 1, day: 3, flags: {}, visits: { [p.id]: 2 } }, { slot: 1, day: 3, flags: { yunaNight: 1 }, visits: { [p.id]: 3 } }]) {
   const sc = p.scene(g); if (!SCENES[sc]) bad.push(`place ${p.id}: no scene "${sc}"`);
 }
-const here = f => existsSync(new URL('../' + f, import.meta.url));
-for (const f of [...Object.values(BGM), ...Object.values(CHARTS).map(c => c.file), ...ART.bg.map(b => `assets/img/bg-${b}.webp`), ...[...ART.ch, ...ART.cut].map(c => `assets/img/ch-${c}.webp`)]) if (!here(f)) bad.push(`missing file: ${f}`);
+for (const f of [...Object.values(BGM), ...Object.values(CHARTS).map(c => c.file), ...ART.bg.map(b => `assets/img/bg-${b}.webp`), ...[...ART.ch, ...ART.cut].map(c => `assets/img/ch-${c}.webp`), ...ART.end.map(e => `assets/img/end-${e}.webp`)]) if (!here(f)) bad.push(`missing file: ${f}`);
 for (const d of [1, 2, 3, 4]) if (!SCENES['night' + d]) bad.push(`no scene night${d}`);
 
 for (const k of need) if (!(k in ROWS)) bad.push(`needed but missing: ${k}`);

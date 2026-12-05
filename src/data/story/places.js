@@ -33,13 +33,13 @@ export default {
     ['yuna', '…ตามให้ทันก็แล้วกัน ฉันไม่ชะลอให้', '…Keep up, then. I won\'t slow down for you.'],
     { goto: 'play' },
     { label: 'corner' },
-    ['yuna', '…ขอบใจ', '…Thanks.'],
+    ['yuna', '…ขอบใจ', '…Thanks.', { look: 'neutral' }],
     { label: 'play' },
     { game: 'rhythm', song: 'origin', secs: 38, gain: { dance: [1, 2, 4, 5] }, hard: { dance: [2, 4, 6, 8] } },
     { fx: { energy: -25 }, set: { yunaNight: 1 } },
-    ['yuna', 'เธอตามทันนี่ …ไม่เลว', 'You kept up. …Not bad.', { if: good }],
+    ['yuna', 'เธอตามทันนี่ …ไม่เลว', 'You kept up. …Not bad.', { if: good, look: 'neutral' }],
     ['yuna', 'พรุ่งนี้อย่ามาสายล่ะ', 'Don\'t be late tomorrow.', { if: weak }],
-    ['', 'เธอปิดไฟห้องซ้อมเป็นคนสุดท้ายเสมอ คืนนี้มีสองคน', 'She is always the last to turn off the studio lights. Tonight there were two of us.'],
+    ['', 'เธอปิดไฟห้องซ้อมเป็นคนสุดท้ายเสมอ คืนนี้มีสองคน', 'She is always the last to turn off the studio lights. Tonight there were two of us.', { look: 'winter-smile' }],
     { end: 'slot' },
   ],
 
@@ -74,31 +74,31 @@ export default {
   ],
 
   river1: [
-    { bg: 'river', bgm: 'calm' },
+    { bg: 'river', bgm: 'calm', look: { me: 'winter' } },
     ['', 'แม่น้ำฮันตอนค่ำ แสงไฟสะพานทอดยาวบนผิวน้ำ', 'The Han River at night. Bridge lights stretch long across the water.'],
-    ['jiwoo', 'อ้าว {name}! ฉันมาที่นี่ทุกครั้งที่อยากร้องไห้ จะได้ไม่มีใครได้ยิน', 'Oh, {name}! I come here whenever I want to cry. Nobody can hear me here.'],
-    ['jiwoo', 'ฉันฝึกมาสามปีแล้ว ถ้ารอบนี้ไม่ผ่าน ที่บ้านจะให้กลับ', 'I\'ve trained for three years. If I don\'t pass this time, my family wants me home.'],
+    ['jiwoo', 'อ้าว {name}! ฉันมาที่นี่ทุกครั้งที่อยากร้องไห้ จะได้ไม่มีใครได้ยิน', 'Oh, {name}! I come here whenever I want to cry. Nobody can hear me here.', { look: 'winter-smile' }],
+    ['jiwoo', 'ฉันฝึกมาสามปีแล้ว ถ้ารอบนี้ไม่ผ่าน ที่บ้านจะให้กลับ', 'I\'ve trained for three years. If I don\'t pass this time, my family wants me home.', { look: 'winter-worried' }],
     { choice: [
       ['“เราจะผ่านไปด้วยกัน”', '“We\'ll pass together.”', { goto: 'a', fx: { jiwoo: 2 } }],
       ['“งั้นก็ต้องซ้อมให้หนักกว่านี้”', '“Then we train harder.”', { goto: 'b', fx: { jiwoo: 1, dance: 1 } }],
       ['(นั่งเงียบ ๆ เป็นเพื่อน)', '(Sit quietly beside her)', { goto: 'c', fx: { jiwoo: 1, energy: 10 } }],
     ] },
     { label: 'a' },
-    ['jiwoo', '…พูดแล้วนะ ห้ามคืนคำ', '…You said it. No taking it back.'],
+    ['jiwoo', '…พูดแล้วนะ ห้ามคืนคำ', '…You said it. No taking it back.', { look: 'winter-shy' }],
     { goto: 'z' },
     { label: 'b' },
-    ['jiwoo', 'ฮ่า ๆ เธอนี่พูดเหมือนครูคังเลย แต่ก็จริง', 'Haha, you sound just like Trainer Kang. But you\'re right.'],
+    ['jiwoo', 'ฮ่า ๆ เธอนี่พูดเหมือนครูคังเลย แต่ก็จริง', 'Haha, you sound just like Trainer Kang. But you\'re right.', { look: 'winter-laugh' }],
     { goto: 'z' },
     { label: 'c' },
-    ['', 'เราไม่ได้พูดอะไรกันอีก แค่ดูไฟสะพานเปลี่ยนสีไปเรื่อย ๆ', 'We don\'t say anything else. We just watch the bridge lights change colour.'],
+    ['', 'เราไม่ได้พูดอะไรกันอีก แค่ดูไฟสะพานเปลี่ยนสีไปเรื่อย ๆ', 'We don\'t say anything else. We just watch the bridge lights change colour.', { look: 'winter-smile' }],
     { label: 'z' },
     { fx: { energy: 25 } },
     { end: 'slot' },
   ],
 
   river2: [
-    { bg: 'river', bgm: 'calm' },
-    ['', 'เสียงกีตาร์ลอยมาจากใต้สะพาน', 'The sound of a guitar drifts out from under the bridge.'],
+    { bg: 'river', bgm: 'calm', look: { me: 'winter' } },
+    ['', 'เสียงกีตาร์ลอยมาจากใต้สะพาน', 'The sound of a guitar drifts out from under the bridge.', { look: 'winter-surprised' }],
     ['doha', 'นั่งฟังฟรีได้ แต่ถ้าชอบก็หยอดเหรียญหน่อย', 'Listening is free. But if you like it, drop a coin.'],
     ['doha', 'ฉันโดฮา แต่งเอง เล่นเอง ขายไม่ออกเอง', 'I\'m Doha. I write them, play them, and fail to sell them, all by myself.'],
     { choice: [
@@ -117,14 +117,14 @@ export default {
   ],
 
   river3: [
-    { bg: 'river', bgm: 'calm' },
-    ['', 'ลมแม่น้ำพัดความเหนื่อยออกไปทีละนิด คืนนี้ไม่มีใครมา มีแค่เมืองกับฉัน', 'The river wind carries the tiredness away bit by bit. Nobody comes tonight. Just the city and me.'],
+    { bg: 'river', bgm: 'calm', look: { me: 'winter' } },
+    ['', 'ลมแม่น้ำพัดความเหนื่อยออกไปทีละนิด คืนนี้ไม่มีใครมา มีแค่เมืองกับฉัน', 'The river wind carries the tiredness away bit by bit. Nobody comes tonight. Just the city and me.', { look: 'winter-smile' }],
     { fx: { energy: 30 } },
     { end: 'slot' },
   ],
 
   street: [
-    { bg: 'street', bgm: 'day' },
+    { bg: 'street', bgm: 'day', look: { me: 'winter-smile' } },
     ['doha', 'มาจริงด้วย! เอ้า ไมค์ คนเริ่มมุงแล้ว', 'You really came! Here, the mic. People are gathering.', { if: g => g.flags.doha }],
     ['doha', 'เด็กฝึกเหรอ? ฉันโดฮา กำลังขาดนักร้องพอดี ลองไหม', 'A trainee? I\'m Doha, and I happen to be short one singer. Want to try?', { if: g => !g.flags.doha }],
     { choice: [
@@ -139,7 +139,7 @@ export default {
   ],
 
   dorm: [
-    { bg: g => (g.slot === 0 ? 'dormDay' : 'dorm'), bgm: 'calm' },
+    { bg: g => (g.slot === 0 ? 'dormDay' : 'dorm'), bgm: 'calm', look: { me: 'home-tired' } },
     ['', 'ฉันกลับมานอนพักที่หอ ร่างกายขอบคุณเงียบ ๆ', 'I go back to the dorm and rest. My body thanks me quietly.'],
     { fx: { energy: 40 } },
     { end: 'slot' },

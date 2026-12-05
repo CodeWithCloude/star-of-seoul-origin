@@ -4,8 +4,8 @@ const is = id => g => evalResult(g) === id;
 
 export default {
   evalMorning: [
-    { bg: 'dormDay', bgm: 'tense' },
-    ['', 'วันที่ห้า วันประเมิน', 'Day five. Evaluation day.'],
+    { bg: 'dormDay', bgm: 'tense', look: { me: 'home', jiwoo: 'home-determined' } },
+    ['', 'วันที่ห้า วันประเมิน', 'Day five. Evaluation day.', { look: 'home-worried' }],
     ['jiwoo', 'วันนี้ทุกที่ปิดสำหรับเราหมด มีที่เดียวที่ต้องไป — ลูเมนฮอลล์', 'Everything is closed to us today. There\'s only one place to go: Lumen Hall.'],
     { end: 'map' },
   ],
@@ -38,19 +38,19 @@ export default {
 
     ['baek', 'ยังไม่ถึง รอบนี้เธอไม่ผ่าน', 'Not enough. You do not pass this time.'],
     ['kang', 'แต่ฉันเห็นคนที่ไม่หนี เดือนหน้ามาใหม่', 'But I saw someone who didn\'t run. Come back next month.'],
-    ['', 'ฉันก้มหัว กำหมัดแน่น นี่ไม่ใช่จุดจบ มันคือจุดเริ่มต้น', 'I bow my head and clench my fists. This is not the end. It is the origin.'],
+    ['', 'ฉันก้มหัว กำหมัดแน่น นี่ไม่ใช่จุดจบ มันคือจุดเริ่มต้น', 'I bow my head and clench my fists. This is not the end. It is the origin.', { look: 'winter-determined' }],
     { end: 'ending' },
 
     { label: 'member' },
     ['baek', 'ยังดิบ แต่มีแสง เธอผ่าน เข้าทีม ORIGIN', 'Still raw. But there is light in you. You pass. Welcome to ORIGIN.'],
-    ['jiwoo', 'เราผ่านทั้งคู่เลย! ฉันบอกแล้วไง!', 'We both passed! I told you!', { if: g => g.bond.jiwoo >= 3 }],
+    ['jiwoo', 'เราผ่านทั้งคู่เลย! ฉันบอกแล้วไง!', 'We both passed! I told you!', { if: g => g.bond.jiwoo >= 3, look: 'winter-laugh' }],
     ['', 'จีอูยิ้มให้จากอีกฝั่งห้อง ทั้งน้ำตา', 'Jiwoo smiles at me from across the room, through tears.', { if: g => g.bond.jiwoo < 3 }],
     { end: 'ending' },
 
     { label: 'center' },
     ['baek', '{name}… ห้าวัน เธอทำให้ทั้งห้องเงียบได้ในห้าวัน', '{name}… Five days. You silenced this whole room in five days.'],
     ['baek', 'โปรเจกต์ ORIGIN ต้องการเซ็นเตอร์ ฉันเพิ่งเจอ', 'Project ORIGIN needs a center. I just found one.'],
-    ['yuna', '…ครั้งหน้าตำแหน่งนั้นเป็นของฉัน เตรียมตัวไว้', '…Next time that spot is mine. Be ready.', { if: g => g.bond.yuna >= 3 }],
+    ['yuna', '…ครั้งหน้าตำแหน่งนั้นเป็นของฉัน เตรียมตัวไว้', '…Next time that spot is mine. Be ready.', { if: g => g.bond.yuna >= 3, look: 'neutral' }],
     ['', 'ยูนาเดินผ่านไปโดยไม่พูดอะไร แต่มือกำแน่น', 'Yuna walks past without a word, her hands clenched tight.', { if: g => g.bond.yuna < 3 }],
     { end: 'ending' },
   ],

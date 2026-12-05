@@ -1,7 +1,8 @@
 // Builds scenes and their text from the story files.
 // A scene is a list of steps:
-//   [who, thai, english, { if }]   a line. who: '' narration · 'me' player · a CAST id
-//   { bg, bgm }                    change background (id or g => id) / music mood
+//   [who, thai, english, { if, look }]   a line. who: '' narration · 'me' player · a CAST id
+//                                  look: picture variant of the speaker (of the player for narration), file ch-<id>-<look>.webp
+//   { bg, bgm, look: { id: look } } change background (id or g => id) / music mood / picture variants
 //   { choice: [[thai, english, { goto, fx, set, cost, tag }], ...] }
 //   { label } · { goto, if } · { fx, set, if }
 //   { game, song, secs, diff, gain, hard }   mini-game; gain = stat: [C, B, A, S]; level from flags.diff

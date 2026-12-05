@@ -37,6 +37,7 @@ export async function play(area, cfg, finish) {
     const now = p.now(); flash[lane] = now;
     const n = notes.find(x => !x.hit && x.lane === lane && Math.abs(x.t - now) <= GOOD);
     if (n) mark(n, Math.abs(n.t - now) <= PERFECT ? 'perfect' : 'good', now);
+    else if (now > 0) { score = Math.max(0, score - 0.25); mark({}, 'miss', now); } // pressing on nothing costs a little
   };
 
   function update() {

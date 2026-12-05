@@ -18,7 +18,7 @@ export function mountVN(app, g, api) {
     ${api.controls()}
     <div class="fxbar" id="fx"></div>
     <div class="choices" id="ch" hidden></div>
-    <div class="dlg" id="dlg" hidden><div class="who" id="who"></div><p id="txt"></p><span class="next" id="nx">▼</span></div>
+    <div class="dlg" id="dlg" hidden><div class="mepic" id="mp" hidden></div><div class="who" id="who"></div><p id="txt"></p><span class="next" id="nx">▼</span></div>
     <div class="gamehost" id="gh" hidden></div>
   </div>`;
   const $ = id => app.querySelector('#' + id);
@@ -32,6 +32,7 @@ export function mountVN(app, g, api) {
     el.className = 'fxrow'; el.innerHTML = fxChips(list);
     $('fx').append(el); setTimeout(() => el.remove(), 2600);
   };
+  const sid = who => { const l = g.at.look?.[who]; return l ? `${who}-${l}` : who; }; // picture id with its current variant
   const jump = name => { g.at.i = sc.findIndex(s => s.label === name); };
 
   function run() {
@@ -44,6 +45,7 @@ export function mountVN(app, g, api) {
       if (s.game) return startGame(s);
       if (s.bg) { setBg(typeof s.bg === 'function' ? s.bg(g) : s.bg); setSpr(null); }
       if (s.bgm) { g.at.bgm = s.bgm; music.setMood(s.bgm); }
+      if (s.look) g.at.look = { ...g.at.look, ...s.look };
       if (s.fx) showFx(applyFx(g, s.fx));
       if (s.set) Object.assign(g.flags, s.set);
       if (s.end) return finish(s.end);
@@ -56,9 +58,13 @@ export function mountVN(app, g, api) {
     mode = 'line'; api.save();
     const dlg = $('dlg'), who = $('who');
     dlg.hidden = false; $('ch').hidden = true;
-    dlg.className = 'dlg' + (s.who ? '' : ' narr');
+    if (s.look) g.at.look = { ...g.at.look, [s.who || 'me']: s.look };
+    const mine = !s.who || s.who === 'me'; // the player's own words and thoughts show the player's portrait
+    dlg.className = 'dlg' + (s.who ? '' : ' narr') + (mine ? ' mine' : '');
+    $('mp').hidden = !mine;
+    if (mine) $('mp').style.backgroundImage = `url(assets/img/ch-${sid('me')}.webp)`;
     if (s.who === 'me') { who.textContent = g.name; who.style.setProperty('--c', '#ff5fa8'); }
-    else if (s.who) { who.textContent = t('c.' + s.who); who.style.setProperty('--c', CAST[s.who].color); setSpr(s.who); }
+    else if (s.who) { who.textContent = t('c.' + s.who); who.style.setProperty('--c', CAST[s.who].color); setSpr(sid(s.who)); }
     who.hidden = !s.who;
     $('spr').classList.toggle('dim', !s.who || s.who === 'me');
     full = t(s.line);
@@ -79,6 +85,10 @@ export function mountVN(app, g, api) {
 
   function showChoices(s) {
     mode = 'choice'; api.save();
+    if ($('dlg').hidden) { // came back from a save: show the line that led to this choice again
+      const prev = sc.slice(0, g.at.i).reverse().find(x => x.line && (!x.if || x.if(g)));
+      if (prev) { showLine(prev); endType(); mode = 'choice'; }
+    }
     $('nx').hidden = true;
     const box = $('ch'); box.hidden = false;
     box.innerHTML = s.choice.map((o, j) => {

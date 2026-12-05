@@ -8,4 +8,4 @@ export const CAST = {
   doha: { color: '#ffa15f' },
   boss: { color: '#8fe08a' },
 };
-export const BACKGROUNDS = { station: '🚉', agency: '🏢', studio: '🪞', vocal: '🎙️', store: '🏪', river: '🌉', street: '🎸', dorm: '🛏️', hall: '✨', studioNight: '🪞', dormDay: '🛏️', corridor: '🚪' };
+export const BACKGROUNDS = { station: '🚉', agency: '🏢', studio: '🪞', vocal: '🎙️', store: '🏪', river: '🌉', street: '🎸', dorm: '🛏️', hall: '✨', studioNight: '🪞', yunaDance: '🪞', dormDay: '🛏️', corridor: '🚪' };

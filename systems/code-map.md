@@ -3,7 +3,7 @@
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `index.html` · `css/style.css` · `css/games.css` | หน้าเดียว · หน้าตาเกม · หน้าตามินิเกม |
-| `src/main.js` | หน้าจอ แรก/ตั้งชื่อ/ฉากจบ ปุ่มมุมขวาบน (ภาษา เพลง หน้าแรก) สลับหน้าจอ |
+| `src/main.js` | หน้าจอ แรก/ตั้งชื่อ/ฉากจบ/สมุดฉากจบ ปุ่มมุมขวาบน (ภาษา เพลง หน้าแรก) สลับหน้าจอ |
 | `src/vn.js` | หน้าจอเรื่อง: เดินฉากจาก `g.at` แสดงบทพูด ตัวเลือก เรียกมินิเกม จบช่วง/จบวัน |
 | `src/map.js` | แผนที่เมือง: จุดเปิด/ปิด การ์ดรายละเอียด แถบสถานะ `hudHtml` |
 | `src/state.js` | กติกา: `newGame` `applyFx` `placeState` `evalScore` `evalResult` ค่าคงที่ ไม่แตะหน้าจอ |
@@ -16,12 +16,12 @@
 | `src/audio.js` | เสียง: เพลงประกอบตามอารมณ์ เพลงของเกมกด เสียงเอฟเฟกต์ ([audio.md](audio.md)) |
 | `src/art.js` | เลือกไฟล์ภาพหรือภาพวาดชั่วคราว และวาดแผนที่เมือง ([art.md](art.md)) |
 | `src/i18n.js` · `src/lang/ui.js` | ข้อความ `t(key, params)` · `num` `won` `signed` · ข้อความหน้าจอ |
-| `src/store.js` | เซฟในเบราว์เซอร์: `sos-origin.prefs` `sos-origin.save` |
+| `src/store.js` | เซฟในเบราว์เซอร์: `sos-origin.prefs` `sos-origin.save` `sos-origin.endings` |
 | `tools/check-i18n.mjs` | ตรวจสองภาษา คีย์ที่โค้ดและข้อมูลใช้ ผู้พูด ป้ายกระโดด เพลง และไฟล์ภาพ/เพลงที่ลงรายการไว้มีจริง |
-| `tools/art/prompts.mjs` · `gen.mjs` · `pack.py` | พรอมป์ภาพ · สั่ง Gemini · ย่อและแปลงเป็น `assets/img/` ([art.md](art.md)) |
+| `tools/art/prompts.mjs` · `gen.mjs` · `pack.py` · `cut.py` | พรอมป์ภาพ · สั่ง Gemini · ย่อและแปลงเป็น `assets/img/` · ตัดพื้นหลัง ([art.md](art.md)) |
 | `tools/audio/beats.py` | หาจังหวะเพลงแล้วเขียน `charts.js` |
 
-- state: `{ v, name, day, slot, stats, energy, money, bond, flags, visits, last, ending, screen, at }` · `at = { scene, i, bg, spr, bgm }` คือตำแหน่งในฉาก เซฟทุกครั้งที่หยุดรอผู้เล่น
+- state: `{ v, name, day, slot, stats, energy, money, bond, flags, visits, last, ending, screen, at }` · `at = { scene, i, bg, spr, bgm, look }` คือตำแหน่งในฉาก เซฟทุกครั้งที่หยุดรอผู้เล่น
 - คีย์ข้อความเรื่องสร้างจากรหัสฉากกับลำดับแถว (`s.<ฉาก>.<n>`) การแทรกแถวกลางฉากทำให้เซฟที่ค้างกลางฉากนั้นเลื่อนตำแหน่ง
 - เพิ่มสถานที่: แถวใน `places.js` + `pl.<id>.name/desc` ใน `ui.js` + ฉากใน `story/places.js`
 - เพิ่มมินิเกม: ไฟล์ใน `src/games/` ส่งออก `play(area, cfg, finish(pct))` กับ `grade(pct)` แล้วลงทะเบียนใน `shell.js` + ข้อความ `g.<id>.title/how` + `map.game.<id>`

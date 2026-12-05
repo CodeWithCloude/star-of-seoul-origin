@@ -105,6 +105,8 @@ export default {
   'end.score': ['คะแนนประเมิน {n}', 'Evaluation score {n}'],
   'end.need': ['เซ็นเตอร์ {a}+ · สมาชิก {b}+', 'Center {a}+ · Member {b}+'],
   'end.tbc': ['จบบทที่ 1 · โปรดติดตามบทต่อไป', 'End of Chapter 1 · To be continued'],
+  'book.title': ['สมุดฉากจบ', 'Endings'],
+  'book.locked': ['ยังไม่เคยเจอ', 'Not seen yet'],
   'end.again': ['เล่นใหม่', 'Play again'],
   'end.home': ['กลับหน้าแรก', 'Back to title'],
 };

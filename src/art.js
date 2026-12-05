@@ -10,8 +10,8 @@ export function bgHtml(id) {
 // Uncut portraits (jpg with their own background) sit in a frame; cut ones (png) stand free.
 export function spriteHtml(id) {
   const c = CAST[id]?.color || '#fff';
-  if (ART.cut.includes(id)) return `<img class="spr cut" src="assets/img/ch-${id}.webp" alt="">`;
-  if (ART.ch.includes(id)) return `<img class="spr uncut" style="--c:${c}" src="assets/img/ch-${id}.webp" alt="">`;
+  if (ART.cut.includes(id.split('-')[0])) return `<img class="spr cut" src="assets/img/ch-${id}.webp" alt="">`;
+  if (ART.ch.includes(id.split('-')[0])) return `<img class="spr uncut" style="--c:${c}" src="assets/img/ch-${id}.webp" alt="">`;
   return `<svg class="spr ph" viewBox="0 0 300 420" style="--c:${c}" aria-hidden="true">
     <defs><linearGradient id="sg-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></linearGradient></defs>
     <circle cx="150" cy="105" r="62" fill="url(#sg-${id})"/>
@@ -41,4 +41,5 @@ export function mapHtml() {
   </svg>`;
 }
 
+export const endArt = id => (ART.end.includes(id) ? `<img class="hero" src="assets/img/end-${id}.webp" alt="">` : titleArt());
 export const titleArt = () => (ART.title ? `<img class="hero" src="assets/img/title.webp" alt="">` : `<div class="hero ph"></div>`);
