@@ -91,3 +91,16 @@
   .cvbox.talk .who{position:absolute;left:100px;top:38px}
   .cact .play{width:56px}
 }
+/* music trend chip and the song picker */
+.chip.trend{border-color:#ff9a5c88;color:#ffd9b8}
+.songpick{width:min(680px,94vw);max-height:88vh;overflow:auto;background:#1b1636f2;border:1px solid #6f5fd0;border-radius:18px;padding:16px 18px}
+.songpick h3{margin:0 0 4px;color:var(--pink)}
+.songpick p{margin:0 0 10px;font-size:14px;color:#cfc9ee}
+.songpick .genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.songpick .genre{border:1px solid #3b3566;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.songpick .genre.hot{border-color:#ff9a5c;box-shadow:0 0 14px #ff9a5c55}
+.songpick h4{margin:0;font-size:13px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.songpick h4 em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:#ff9a5c33;color:#ffc79e}
+.songpick h4 em.cold{background:#5a6b8c44;color:#a9b6d3}
+.songpick .opt{max-width:none;font-size:14px;padding:8px 10px;text-align:left}
+.gsong{font-weight:700;color:var(--gold)}

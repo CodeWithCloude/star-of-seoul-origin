@@ -8,7 +8,7 @@
 | `bg-*.webp` 13 ภาพ | คัดลอกจาก `star-of-seoul-the-next-generation/assets/game/bg/` (ตารางล่าง) `bg-yunaDance` มาจาก `cg/cg_yuri_turn_mirror` |
 | `ch-jiwoo` `ch-yuna` `ch-kang` `ch-oh` `ch-baek` `ch-doha` `ch-me` และแบบย่อย `ch-<id>-<look>` 22 ภาพ | คัดลอกจาก `…/assets/game/chr/` ตัดพื้นหลังมาแล้ว |
 | `ch1-center` `ch1-member` `ch1-trainee` (ภาพผลบทที่ 1) | คัดลอกจาก `…/assets/game/cg/`: `cg_alone_stage` `cg_stage5_perform` `cg_audition_last_bow` |
-| `map.webp` `title.webp` `ch-boss.webp` | สร้างใหม่ด้วย Gemini (`tools/art/`) `ch-boss` ตัดพื้นหลังด้วย `tools/art/cut.py` |
+| `map.webp` `map-day.webp` `title.webp` `ch-boss.webp` | สร้างใหม่ด้วย Gemini (`tools/art/`) `ch-boss` ตัดพื้นหลังด้วย `tools/art/cut.py` |
 
 | ในเกมนี้ | ไฟล์ต้นทาง |
 |---|---|
@@ -29,7 +29,7 @@
 
 **สร้างภาพใหม่** เพิ่มงานใน `tools/art/prompts.mjs` → `node tools/art/gen.mjs all` (ต้องเปิด Gemini Bridge.exe โหมดอัตโนมัติ แชตใหม่ต่อภาพ ทำทีละงาน) → ต้นฉบับลง `assets/raw/` (ไม่เข้า git) → ตรวจด้วยตาว่าไม่มีตัวหนังสือ แบรนด์ หรือศิลปินจริง → `python tools/art/pack.py` ย่อและแปลงเป็น .webp → เพิ่มชื่อใน `art.js` โค้ดทำได้แค่ย่อ ครอบ แปลงไฟล์
 
-**แผนที่เมือง** `map.webp` 16:9 จุดกดวางทับด้วยตำแหน่งร้อยละ `x, y` ใน `src/data/places.js` ถ้าเปลี่ยนภาพต้องปรับตำแหน่งใหม่
+**แผนที่เมือง** `map.webp` (กลางคืน) และ `map-day.webp` (กลางวัน สร้างโดยแนบ `map` เป็นต้นแบบ ตึกอยู่ตำแหน่งเดิม ใช้ช่วงบ่ายของบทที่ 1 ผ่าน `mapHtml(day)`) 16:9 จุดกดวางทับด้วยตำแหน่งร้อยละ `x, y` ใน `src/data/places.js` ถ้าเปลี่ยนภาพต้องปรับตำแหน่งใหม่
 
 ## ภาพช่วงอาชีพ
 รายละเอียดอยู่ใน [art-career.md](art-career.md): 125 ภาพสร้างใหม่ด้วย Gemini ในแนวเดียวกับบทที่ 1 (เหตุการณ์ 85 ฉากจบ 26 คู่แข่ง 5 ตัวประกอบ 8 ภาพเปิด 1)

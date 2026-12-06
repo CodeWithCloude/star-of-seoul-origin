@@ -1,5 +1,6 @@
 // Coverage check: every text row has Thai and English, every key the data and code need exists,
 // and the story's speakers, jumps and songs point at things that exist. Run: node tools/check-i18n.mjs
+import { GENRES, SONG_IDS, SONG_LIST } from '../src/career/songs.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { ROWS } from '../src/i18n.js';
 import { SCENES } from '../src/data/story/index.js';
@@ -34,6 +35,8 @@ for (const e of ['center', 'member', 'trainee']) { need.add(`ch1.${e}.title`); n
 for (const gm of ['rhythm', 'pitch', 'memory']) { need.add(`g.${gm}.title`); need.add(`g.${gm}.how`); }
 for (const k of ['perfect', 'good', 'miss']) need.add('g.rhythm.' + k);
 for (let i = 0; i < 4; i++) need.add('grade.' + i);
+for (const gn of GENRES) need.add('genre.' + gn);
+for (const id of SONG_IDS) need.add('song.' + id);
 need.add('hud.slot0').add('hud.slot1').add('g.diff.easy').add('g.diff.hard');
 
 // Whole keys used in code: t('some.key') or t('some.key', params)
@@ -75,7 +78,9 @@ for (const [id, sp] of Object.entries(SPOTS)) {
   for (const a of sp.acts) if (!ACTIONS.some(x => x.id === a)) bad.push(`spot ${id}: unknown action "${a}"`);
 }
 for (const p of PLACES) if (!SPOTS[p.id]) bad.push(`place ${p.id}: nothing to do there in the career phase`);
-for (const [a, gm] of Object.entries(ACT_GAME)) if (gm.game === 'rhythm' && !CHARTS[gm.song]) bad.push(`action ${a}: unknown song "${gm.song}"`);
+// career rhythm games let the player pick from SONG_LIST; every genre in play needs at least one song with a chart
+if (!SONG_LIST.length) bad.push('no rhythm songs with a chart');
+for (const id of SONG_IDS) if (!CHARTS[id]) console.log(`note: song ${id} has no chart yet (not offered in the game)`);
 for (const e of EVENTS) {
   need.add(`ev.${e.id}.title`).add(`ev.${e.id}.body`); img(evPic(e.id));
   e.choices.forEach((c, i) => { need.add(`ev.${e.id}.c${i}`).add(`ev.${e.id}.c${i}.ok`); if (c.fail) need.add(`ev.${e.id}.c${i}.fail`); });

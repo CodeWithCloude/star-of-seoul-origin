@@ -5,7 +5,7 @@ import os, sys
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MAX = {'map': 1600, 'title': 1600}  # longest side; characters keep 1376
+MAX = {'map': 1600, 'map-day': 1600, 'title': 1600}  # longest side; characters keep 1376
 SMALL = ('rv-', 'npc-')  # portraits shown small
 for name in sorted(os.listdir(os.path.join(ROOT, 'assets/raw'))):
     stem, ext = os.path.splitext(name)

@@ -14,7 +14,7 @@ export const LETTER = ['C', 'B', 'A', 'S'];
 export function runGame(host, cfg, apply, done) {
   const G = GAMES[cfg.game];
   host.hidden = false;
-  host.innerHTML = `<div class="gcard"><small>${t('g.diff.' + cfg.diff)}</small><h2>${t(`g.${cfg.game}.title`)}</h2>
+  host.innerHTML = `<div class="gcard"><small>${t('g.diff.' + cfg.diff)}</small><h2>${t(`g.${cfg.game}.title`)}</h2>${cfg.label ? `<p class="gsong">${cfg.label}</p>` : ''}
     <p>${t(`g.${cfg.game}.how`)}</p><button class="btn primary" id="gstart">${t('g.start')}</button></div>`;
   host.querySelector('#gstart').onclick = () => {
     music.unlock(); music.hold(true);

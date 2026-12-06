@@ -12,8 +12,8 @@ export const SPOTS = {
 
 // Playing the mini-game is optional. The grade (C B A S) scales the action's gains by GAME_MULT.
 export const ACT_GAME = {
-  train: { game: 'rhythm', song: 'origin', secs: 30 },
-  stage: { game: 'rhythm', song: 'busk', secs: 34 },
+  train: { game: 'rhythm', secs: 30 }, // the player picks the song (songs.js)
+  stage: { game: 'rhythm', secs: 34 },
   write: { game: 'pitch' },
   treat: { game: 'memory' },
 };

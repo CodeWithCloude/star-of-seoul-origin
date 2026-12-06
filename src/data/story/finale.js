@@ -31,7 +31,7 @@ export default {
     { label: 'c' },
     ['', 'หนึ่ง สอง สาม สี่ โลกเหลือแค่จังหวะ', 'One, two, three, four. The world is nothing but the beat.'],
     { label: 'play' },
-    { game: 'rhythm', song: 'origin', secs: 62, diff: 'hard', gain: {} },
+    { game: 'rhythm', song: 'origin', secs: 177, diff: 'hard', gain: {} },
     ['', 'เพลงจบ ห้องเงียบ ฉันได้ยินแค่เสียงหายใจของตัวเอง', 'The song ends. The room is silent. All I can hear is my own breathing.'],
     { goto: 'center', if: is('center') },
     { goto: 'member', if: is('member') },

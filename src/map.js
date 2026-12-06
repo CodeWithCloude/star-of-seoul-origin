@@ -40,7 +40,7 @@ export function mountMap(app, g, api) {
     app.innerHTML = `<div class="stage mapscr">${api.controls()}
       <header><h2>${t('map.title')}</h2>${hudHtml(g)}
         <p class="legend"><span class="lg open"></span>${t('map.legend.open')}<span class="lg shut"></span>${t('map.legend.shut')}</p></header>
-      <div class="mapwrap"><div class="map">${mapHtml()}${pins()}</div></div>
+      <div class="mapwrap"><div class="map">${mapHtml(g.slot === 0 && g.day < DAYS)}${pins()}</div></div>
       <footer id="inf">${info()}</footer></div>`;
   };
   draw();

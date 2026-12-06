@@ -20,8 +20,9 @@ export function spriteHtml(id) {
 }
 
 // The city map drawing (placeholder for assets/img/map.jpg). 1000 x 600.
-export function mapHtml() {
-  if (ART.map) return `<img class="mapimg" src="assets/img/map.webp" alt="">`;
+// `day` picks the daylight drawing (Chapter 1 afternoon); the night one is used otherwise.
+export function mapHtml(day) {
+  if (ART.map) return `<img class="mapimg" src="assets/img/${day && ART.mapDay ? 'map-day' : 'map'}.webp" alt="">`;
   let blocks = '';
   for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) {
     const x = 18 + c * 98 + (r % 2) * 6, y = 24 + r * 86;

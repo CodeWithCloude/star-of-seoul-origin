@@ -1,13 +1,13 @@
 # Finds the beat of a song file and writes the rhythm game's note charts to src/data/charts.js.
 # Reads audio only (ffmpeg decode); never changes the audio file.
-# usage: python tools/audio/beats.py            (songs listed in SONGS below)
+# usage: python tools/audio/beats.py            (every assets/audio/song-<id>.m4a)
 import json, os, subprocess, sys
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SONGS = {'origin': 'assets/audio/song-origin.m4a', 'busk': 'assets/audio/song-busk.m4a'}
+SONGS = {f[5:-4]: 'assets/audio/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'assets/audio'))) if f.startswith('song-')}  # every song-<id>.m4a
 SR, N, HOP = 22050, 1024, 256
-LIMIT = 62.0   # seconds of chart to make
+LIMIT = 180.0  # seconds of chart to make (the whole song)
 START = 2.5    # no notes before this
 
 
