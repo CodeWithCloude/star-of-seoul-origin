@@ -2,7 +2,7 @@
 
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `index.html` · `css/style.css` · `css/games.css` · `css/career.css` | หน้าเดียว · หน้าตาเกม · หน้าตามินิเกม · หน้าตาช่วงอาชีพ |
+| `index.html` · `css/style.css` · `css/games.css` · `css/career.css` · `css/theme.css` (หน้าตารวม โหลดท้ายสุด) | หน้าเดียว · หน้าตาเกม · หน้าตามินิเกม · หน้าตาช่วงอาชีพ |
 | `src/main.js` | หน้าจอ แรก/ตั้งชื่อ/ผลบทที่ 1/ฉากจบ/สมุดฉากจบ ปุ่มมุมขวาบน (ภาษา เพลง หน้าแรก) สลับหน้าจอ |
 | `src/vn.js` | หน้าจอเรื่อง: เดินฉากจาก `g.at` แสดงบทพูด ตัวเลือก เรียกมินิเกม จบช่วง/จบวัน |
 | `src/map.js` | แผนที่เมือง: จุดเปิด/ปิด การ์ดรายละเอียด แถบสถานะ `hudHtml` |
@@ -19,11 +19,15 @@
 | `src/lang/career.js` · `career-story.js` | ข้อความช่วงอาชีพ: หน้าจอ ขั้น ค่า กิจกรรม คู่แข่ง · เหตุการณ์พื้นฐานและฉากจบ 26 |
 | `src/career/engine.js` | กติกาช่วงอาชีพ: `newGame doAction endTurn chooseEvent dismiss` เขียนคิวการ์ดลง `s.pending` ไม่แตะหน้าจอ |
 | `src/career/data/core.js` · `actions.js` · `events.js` · `talk.js` · `packs/*.js` | ขั้น คู่แข่ง · กิจกรรม 18 · เหตุการณ์และรายชื่อฉากจบ · บทพูดบนการ์ด · ชุดเหตุการณ์ 4 ชุด ชุดละ 17 (ไทยอังกฤษคู่กัน) |
+| `src/career/data/packs/under.js` · `bonds.js` · `shady.js` | เหตุการณ์ที่ ORIGIN แต่งเพิ่ม: เส้นเรื่องด้านมืดของวงการ · เส้นเรื่องในวงและเพื่อนบทที่ 1 · เรื่องเดี่ยว ([story.md](story.md)) |
+| `src/career/scene.js` · `data/scenes/index.js` · `data/scenes/<pack>.js` | ตัวเล่นฉากคุยของเหตุการณ์ (สไปรต์ บทพูด ทางเลือกกลางบท แล้วส่งต่อ `chooseEvent`) · ตารางผู้พูดและตัวแปลงบทเป็นคีย์ `cs.*` · บทฉากคุย ไฟล์ละ pack: `core trainee rookie fame people under bonds shady` (`systems/talk-scenes.md`) |
 | `src/career/start.js` · `spots.js` | ค่าตั้งต้นจากบทที่ 1 · กิจกรรมของแต่ละจุดบนแผนที่และมินิเกมโบนัส |
 | `src/career/screen.js` · `cards.js` · `panel.js` | แผนที่ช่วงอาชีพ (รวมหน้าเลือกเพลง) · การ์ดเต็มจอตามคิว · แผ่นสถานะ |
 | `src/career/songs.js` · `src/lang/music.js` | แนวเพลง รายการเพลง ตารางกระแสและตัวคูณ · ข้อความแนวเพลง ชื่อเพลง กระแส ([music.md](music.md)) |
-| `src/store.js` | เซฟในเบราว์เซอร์: `sos-origin.prefs` `sos-origin.save` `sos-origin.book` |
+| `src/store.js` | เซฟในเบราว์เซอร์: `sos-origin.prefs` `save` `book` `reader` `seen` `pics` `slot<n>` |
+| `src/reader.js` · `src/icons.js` | ระบบอ่านที่ใช้ร่วม (ความเร็ว ทยอยขึ้น อ่านแล้ว ข้าม อัตโนมัติ ย้อนดูบท) · `icon(ชื่อ)` คืนรูปไอคอน รายละเอียดใน [ui.md](ui.md) |
 | `tools/check-i18n.mjs` | ตรวจสองภาษา คีย์ที่โค้ดและข้อมูลใช้ ผู้พูด ป้ายกระโดด เพลง ไฟล์ภาพ/เพลงมีจริง รวมข้อความและภาพของกิจกรรม เหตุการณ์ ฉากจบ คู่แข่งทุกตัว |
+| `tools/check-emoji.mjs` · `tools/art/icons.py` | ตรวจว่าไม่มีอิโมจิและไอคอนที่เรียกมีไฟล์ครบ · ตัดแผ่นไอคอนเป็น `assets/img/ui/ic-*.webp` |
 | `tools/sim-career.mjs` | จำลองเล่นช่วงอาชีพหลายพันรอบ นับฉากจบและเหตุการณ์ที่เจอ |
 | `tools/art/prompts.mjs` · `career-jobs.mjs` · `gen.mjs` · `sheet.py` · `pack.py` · `cut.py` | พรอมป์ภาพ · งานภาพช่วงอาชีพ · สั่ง Gemini · แผ่นรวมภาพไว้ตรวจ · ย่อและแปลงเป็น `assets/img/` · ตัดพื้นหลัง ([art.md](art.md)) |
 | `tools/audio/beats.py` | หาจังหวะเพลงแล้วเขียน `charts.js` |

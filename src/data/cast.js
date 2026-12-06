@@ -7,5 +7,6 @@ export const CAST = {
   oh: { color: '#ff8fc4' },
   doha: { color: '#ffa15f' },
   boss: { color: '#8fe08a' },
+  gu: { color: '#d9c08a' }, nari: { color: '#ffb3d1' }, danbi: { color: '#b9a0ff' }, sol: { color: '#9be0ff' }, // career conversation scenes
 };
-export const BACKGROUNDS = { station: '🚉', agency: '🏢', studio: '🪞', vocal: '🎙️', store: '🏪', river: '🌉', street: '🎸', dorm: '🛏️', hall: '✨', studioNight: '🪞', yunaDance: '🪞', dormDay: '🛏️', corridor: '🚪' };
+

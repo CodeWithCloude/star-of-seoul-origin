@@ -5,7 +5,7 @@
 export const ART = {
   bg: ['station', 'agency', 'studio', 'studioNight', 'yunaDance', 'vocal', 'store', 'river', 'street', 'dorm', 'dormDay', 'corridor', 'hall'],
   ch: [],
-  cut: ['jiwoo', 'yuna', 'kang', 'oh', 'baek', 'doha', 'boss', 'me'],
+  cut: ['jiwoo', 'yuna', 'kang', 'oh', 'baek', 'doha', 'boss', 'me', 'gu', 'nari', 'danbi', 'sol'],
   ch1: ['center', 'member', 'trainee'], // ch1-<id>.webp: Chapter 1 result pictures
   map: true,
   mapDay: true, // map-day.webp: the same map in daylight

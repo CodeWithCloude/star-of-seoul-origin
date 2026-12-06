@@ -6,10 +6,12 @@ import { applyFx, DAYS, SLOTS, NIGHT_REST } from './state.js';
 import { bgHtml, spriteHtml } from './art.js';
 import { music, sfx } from './audio.js';
 import { runGame } from './games/shell.js';
+import { icon } from './icons.js';
+import { makeReader, barHtml, logHtml } from './reader.js';
 
 // Chips for a list of stat changes: [{ k, d }].
 export const fxChips = list => list.map(({ k, d }) =>
-  `<span class="chg ${d < 0 ? 'bad' : ''}">${k === 'money' ? (d < 0 ? '−' : '+') + won(Math.abs(d)) : signed(d)} ${t('stat.' + k)}</span>`).join('');
+  `<span class="chg ${d < 0 ? 'bad' : ''}">${k === 'money' ? (d < 0 ? '−' : '+') + won(Math.abs(d)) : signed(d)} ${['jiwoo', 'yuna', 'doha'].includes(k) ? icon('heart') + ' ' : ''}${t('stat.' + k)}</span>`).join('');
 
 export function mountVN(app, g, api) {
   const sc = SCENES[g.at.scene];
@@ -18,11 +20,13 @@ export function mountVN(app, g, api) {
     ${api.controls()}
     <div class="fxbar" id="fx"></div>
     <div class="choices" id="ch" hidden></div>
-    <div class="dlg" id="dlg" hidden><div class="mepic" id="mp" hidden></div><div class="who" id="who"></div><p id="txt"></p><span class="next" id="nx">▼</span></div>
+    <div class="dlg" id="dlg" hidden><div class="mepic" id="mp" hidden></div><div class="who" id="who"></div><p id="txt"></p><span class="next" id="nx">${icon('down')}</span></div>
+    ${barHtml()}<div id="ov"></div>
     <div class="gamehost" id="gh" hidden></div>
   </div>`;
   const $ = id => app.querySelector('#' + id);
-  let mode = 'idle', timer = null, full = '';
+  let mode = 'idle', shown = false;
+  const reader = makeReader(app, () => { if (mode === 'line') { g.at.i++; run(); } });
 
   const setBg = id => { g.at.bg = id; $('bg').innerHTML = bgHtml(id); };
   const setSpr = id => { if (g.at.spr === id && $('spr').innerHTML) return; g.at.spr = id; $('spr').innerHTML = id ? spriteHtml(id) : ''; };
@@ -67,24 +71,19 @@ export function mountVN(app, g, api) {
     else if (s.who) { who.textContent = t('c.' + s.who); who.style.setProperty('--c', CAST[s.who].color); setSpr(sid(s.who)); }
     who.hidden = !s.who;
     $('spr').classList.toggle('dim', !s.who || s.who === 'me');
-    full = t(s.line);
-    const txt = $('txt'), chars = [...full];
-    let n = 0; txt.textContent = ''; $('nx').hidden = true;
-    clearInterval(timer);
-    timer = setInterval(() => {
-      n += 2; txt.textContent = chars.slice(0, n).join('');
-      if (n >= chars.length) endType();
-    }, 28);
+    shown = false; $('nx').hidden = true;
+    // the line's text key is its stable id for "already read"
+    reader.line(s.line, $('txt'), who.hidden ? '' : who.textContent, t(s.line), who.style.getPropertyValue('--c'), () => { shown = true; $('nx').hidden = false; });
   }
-  function endType() { clearInterval(timer); timer = null; $('txt').textContent = full; $('nx').hidden = false; }
+  const endType = () => reader.typing()?.finish();
   function advance() {
     if (mode !== 'line') return;
-    if (timer) return endType();
+    if (!shown) return endType();
     sfx('tap'); g.at.i++; run();
   }
 
   function showChoices(s) {
-    mode = 'choice'; api.save();
+    reader.halt(); mode = 'choice'; api.save();
     if ($('dlg').hidden) { // came back from a save: show the line that led to this choice again
       const prev = sc.slice(0, g.at.i).reverse().find(x => x.line && (!x.if || x.if(g)));
       if (prev) { showLine(prev); endType(); mode = 'choice'; }
@@ -108,7 +107,7 @@ export function mountVN(app, g, api) {
   }
 
   function startGame(s) {
-    mode = 'game'; api.save();
+    reader.halt(); mode = 'game'; api.save();
     $('dlg').hidden = true; $('ch').hidden = true;
     const diff = s.diff || g.flags.diff || 'easy';
     const table = (diff === 'hard' && s.hard) || s.gain || {};
@@ -121,7 +120,7 @@ export function mountVN(app, g, api) {
   }
 
   function finish(kind) {
-    mode = 'idle';
+    mode = 'idle'; reader.stop();
     if (kind === 'ending') return api.ending();
     if (kind === 'slot') { g.slot++; if (g.slot >= SLOTS) return api.scene('night' + g.day); }
     if (kind === 'day') {
@@ -138,9 +137,14 @@ export function mountVN(app, g, api) {
   };
   document.addEventListener('keydown', onKey);
   $('stage').addEventListener('click', e => {
+    const rd = e.target.closest('[data-rd]')?.dataset.rd;
+    if (rd === 'log') { reader.halt(); $('ov').innerHTML = logHtml(); const l = $('ov').querySelector('.loglist'); l.scrollTop = l.scrollHeight; return; }
+    if (rd === 'closelog') { if (e.target.closest('.sheet') && !e.target.closest('button')) return; $('ov').innerHTML = ''; return; }
+    if (rd === 'auto' || rd === 'skip') { if (mode === 'line') reader.toggle(rd, shown); return; }
     const opt = e.target.closest('.opt');
     if (opt) return pick(+opt.dataset.j);
     if (e.target.closest('.ctl, .gamehost, .choices')) return;
+    if (reader.halt()) return; // a touch first stops auto / skip
     advance();
   });
 
@@ -148,5 +152,5 @@ export function mountVN(app, g, api) {
   if (g.at.spr) $('spr').innerHTML = spriteHtml(g.at.spr);
   if (g.at.bgm) music.setMood(g.at.bgm);
   run();
-  return () => { clearInterval(timer); document.removeEventListener('keydown', onKey); };
+  return () => { reader.stop(); document.removeEventListener('keydown', onKey); };
 }

@@ -1,6 +1,7 @@
 // Pitch mini-game: hold to raise the note, release to let it fall; stay inside the moving band.
 import { t } from '../i18n.js';
 import { voice } from '../audio.js';
+import { icon } from '../icons.js';
 
 const DUR = 15;
 export const grade = pct => (pct >= 80 ? 3 : pct >= 65 ? 2 : pct >= 45 ? 1 : 0);
@@ -8,7 +9,7 @@ export const grade = pct => (pct >= 80 ? 3 : pct >= 65 ? 2 : pct >= 45 ? 1 : 0);
 export function play(area, cfg, finish) {
   const half = cfg.diff === 'hard' ? 0.10 : 0.15, speed = cfg.diff === 'hard' ? 1.2 : 1;
   area.innerHTML = `<div class="pt"><div class="pt-top"><span id="ptt"></span><b id="ptp">0%</b></div>
-    <div class="pt-bar"><div class="pt-zone"></div><div class="pt-cur">🎵</div></div><p class="pt-hold">${t('g.pitch.hold')}</p></div>`;
+    <div class="pt-bar"><div class="pt-zone"></div><div class="pt-cur">${icon('music')}</div></div><p class="pt-hold">${t('g.pitch.hold')}</p></div>`;
   const root = area.firstChild, zone = root.querySelector('.pt-zone'), curEl = root.querySelector('.pt-cur');
   const elT = root.querySelector('#ptt'), elP = root.querySelector('#ptp');
   const v = voice();

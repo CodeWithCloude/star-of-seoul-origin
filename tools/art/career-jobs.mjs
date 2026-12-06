@@ -9,7 +9,7 @@ const en = (k, name = 'the main character') => LANGS.en[k].replace(/\{name\}/g, 
 const STYLE = 'Clean Korean webtoon / visual-novel illustration style, soft painterly shading, calm natural colours, in exactly the same drawing style as the attached reference picture. No text, no letters, no numbers, no logos, no brand names, no watermark, no UI, no speech bubbles, no captions, no subtitles. Never write any words from this request inside the picture. Clocks have no digits and doors have no numbers. The picture fills the whole frame with no black bars. Shoes, clothes and objects are plain, with no stripe marks, emblems or symbols on them. Any signs, screens, banners or papers in the scene are blank or show only abstract shapes.';
 const HER = 'The attached picture shows the main character and the drawing style. The main character is that young Korean woman: keep her face, her long wavy dark-brown hair worn down with a hair clip, and her age. She is clearly the focus of the picture, and nobody else in it looks like her.';
 const REF = ['ref-me'];
-const early = new Set([...trainee.map(e => e.id), 'evalweek', 'survival', 'diet', 'roommate']);
+const early = new Set([...trainee.map(e => e.id), 'evalweek', 'survival', 'diet', 'roommate', 'debt1', 'debutclass', 'fixedrank']);
 
 // Extra instructions for pictures that came out with writing or a look-alike brand on the first tries.
 const EXTRA = {
@@ -41,6 +41,43 @@ const EXTRA = {
   'end-duo': 'Both women are in their thirties, in warm winter stage clothes, in a recording studio with snow outside.',
   'end-neverdebut': 'She is still a trainee in plain clothes with a packed bag. The wall has no screen and the door has no number.',
   'end-national': 'The giant city screen shows only her smiling face, with nothing written anywhere.',
+  'ev-chart1': 'Broker Gu is a man in his forties in a grey suit with slicked-back hair and a thin smile. He holds out a small blank white card backstage.',
+  'ev-chart2a': 'She stands alone in a corridor holding her phone to her ear with a troubled face. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-chart2b': 'Late at night in an office, she and Manager Oh look at a laptop whose screen shows only one plain rising line. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-chart3a': 'In a quiet cafe corner the reporter slides one blank sheet across the table to her. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-chart3b': 'She holds a small plain memory stick in her closed hand while the reporter waits across a table. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-chart4': 'In a waiting room of a television studio, Manager Oh speaks to her with a worried face while she decides. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-debt1': 'An accounts clerk slides one blank sheet and a pen across a desk to her. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-debt2': 'She sits across a large desk from CEO Choi holding one small blank slip of paper. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-debt3': 'Sol is a trainee of about sixteen with two short braids in a plain practice T-shirt, holding a few stapled blank sheets and looking up at her for advice in a corridor with bare walls: no notice boards, no posters, no door plates. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-rumor1': 'She sits on her dorm bed at dawn looking down at her phone, lit by its glow; the phone screen is not visible to the viewer. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-rumor2': 'A smooth young man in a bright blazer leans over a cafe table towards her with a salesman smile. The table holds only two plain cups: no menu, no cards, no notebooks. They sit against a plain brick wall with no window, no street view and no signs. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-rumor3': 'In an underground car park the reporter talks to her beside a pillar, hands in his coat pockets. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-rumor4': 'She stands in an agency corridor while staff at the far end glance at her and whisper. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-group1': 'Nari is the youngest member, about eighteen, small, with a short black bob and a ribbon hair tie; Danbi, the eldest, is tall with a long straight ash-brown ponytail. Nari sits alone on the practice-room floor with an empty space beside her while the others stretch together on the far side.',
+  'ev-group2': 'Nari is the youngest member, about eighteen, small, with a short black bob and a ribbon hair tie; Danbi, the eldest, is tall with a long straight ash-brown ponytail. Nari sits on the practice-room floor holding her wrapped ankle and looks up at the main character. No pills or medicine are shown.',
+  'ev-group3': 'Nari is the youngest member, about eighteen, small, with a short black bob and a ribbon hair tie; Danbi, the eldest, is tall with a long straight ash-brown ponytail. The main character sits in front of a phone on a small tripod with a ring light, about to speak; the phone screen faces away. The wall behind them is bare: no posters, no calendar, no monitor. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-old1': 'A tiny showcase room with about fifty people; Jiwoo sings on a low stage and the main character stands at the back in a cap, smiling, with empty hands: no phone in the picture. Walls are bare.',
+  'ev-old2': 'A small rented practice room at night with a mirror wall; Yuna practises alone and the main character stands at the door. The picture reaches every edge of the frame.',
+  'ev-old3': 'Evening on a street with small shops whose signs are blank; Doha sits with his guitar and the main character crouches beside him listening.',
+  'ev-old4': 'Night on a lively street with a happy crowd in a circle; the four of them play and sing together, Doha with a guitar. The shops behind are dark and closed with plain shutters and no sign boards at all; light comes from plain round lamps.',
+  'ev-debutclass': 'Outside the agency building a stranger hands plain coloured blank flyers to two young trainees while the main character watches. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-fixedrank': 'She stands at an office photocopier holding one blank sheet and looks over her shoulder. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-slotfee': 'In a television corridor a show producer with a lanyard that has no card talks quietly to Manager Oh while the main character stands beside them. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-fever': 'She sits pale and tired in a dressing-room chair wrapped in a blanket in her stage outfit while a staff member holds a cup of water. No needles, pills or medicine are shown.',
+  'ev-vanhours': 'Inside a dark van on a motorway at night, the members sleep in the back seats while she leans forward to the driver with a worried face. The dashboard has no readable dials.',
+  'ev-demoleak': 'In a small recording studio she stares at her phone in shock, headphones around her neck; the phone screen is not visible. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-flightinfo': 'At an airport gate, a row of strangers with cameras is already waiting as she arrives in a mask and cap with a small suitcase. Plain glass walls and pillars only: no hanging signs, no boards, no gate numbers, no screens.',
+  'ev-shellagency': 'She sits in a van reading her phone with a shocked face; the phone screen is not visible to the viewer. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-fundbook': 'A plain coffee truck with no writing stands outside a studio with fans handing out cups, while she watches from a window looking uneasy. No books, notebooks, tablets, phones or papers anywhere in the picture; her hands rest on the window sill. The buildings behind are plain walls with no shop signs or lettering at all.',
+  'ev-creditswap': 'In a meeting room a staff member points at one blank sheet on the table while she frowns at it. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-quietpaper': 'Show her at a table on a quiet film set with a pen and one blank sheet in front of her, lights and scaffold in the background. Do not show any accident or injury. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-privateparty': 'A hotel banquet hall at night with round tables and men in suits; the group sings on a small stage while Manager Oh stands watchfully beside the stage.',
+  'ev-lockedvote': 'In a dressing room before an award show Manager Oh covers his phone with his hand and talks to her quietly; a plain trophy shape stands on a poster-less shelf. All papers, cards, envelopes, flyers, phones and screens are blank or turned away from the viewer; nothing readable anywhere.',
+  'ev-softban': 'She stands outside a tall television station building at dusk looking up at it. The building has no sign or logo.',
+  'end-whistle': 'She walks out of a building into morning light past a few reporters, calm and upright. Microphones have plain covers with no logos.',
+  'end-reunion': 'Night on the busking street: the four friends, a few years older, play together in a small circle of people under warm street lamps; Doha plays guitar, the others sing and clap, with no other instruments. The four friends are exactly: the main character, Jiwoo, Yuna with her short black bob, and Doha. The shops behind are dark with plain shutters and no sign boards at all. Everyone wears their shoes; no loose objects on the ground.',
+  'end-hollow': 'A huge concert stage: she holds the microphone out towards a vast dark crowd that stays still and silent, and her face shows that she hears nothing back. Screens show only light.',
 };
 // Named characters who appear in an event picture. Their portrait is attached after the main character's picture
 // so they look like themselves; the prompt says which attached picture is which person.
@@ -53,6 +90,9 @@ const PERSON = {
   queen: ['rv-queen', "Yoon Seora, the top senior idol of the agency"],
   reporter: ['rv-reporter', 'the reporter Baek Juwon'],
   junior: ['rv-junior', 'Seo Ain, a younger idol at the agency'],
+  jiwoo: ['ref-jiwoo', 'Han Jiwoo, her cheerful first roommate, now a singer at a small agency'],
+  yuna: ['ref-yuna', 'Seo Yuna, a cool, serious dancer she trained with'],
+  doha: ['ref-doha', 'Doha, a street musician who plays guitar'],
 };
 const CAST = {
   diet: 'manager', cf: 'manager', charity: 'manager', phoneban: 'manager', membersick: 'manager', managerquit: 'manager',
@@ -62,19 +102,25 @@ const CAST = {
   politics: 'reporter', reporterdeal: 'reporter', reporterinterview: 'reporter',
   hairdye: 'stylist', outfit: 'stylist', juniorask: 'junior', juniorcopy: 'junior',
   evalweek: 'ceo', renewal: 'ceo', disband: 'ceo',
+  chart2b: 'manager', chart4: 'manager', slotfee: 'manager', privateparty: 'manager', lockedvote: 'manager', debutclass: 'manager',
+  chart3a: 'reporter', chart3b: 'reporter', rumor3: 'reporter', debt2: 'ceo',
+  old1: 'jiwoo', old2: 'yuna', old3: 'doha', old4: ['jiwoo', 'yuna', 'doha'],
 };
-const END_CAST = { 'end-duo': 'friend', 'end-neverdebut': 'manager' };
-const castOf = id => PERSON[CAST[id.replace(/^ev-/, '')] || END_CAST[id]];
-const withCast = id => (castOf(id) ? ` The second attached picture shows ${castOf(id)[1]}. This person also appears in the scene and must look like the second picture: the same face, hair and age. This person is a different person from the main character; the main character still looks like the first attached picture.` : '');
+const END_CAST = { 'end-duo': 'friend', 'end-neverdebut': 'manager', 'end-reunion': ['jiwoo', 'yuna', 'doha'] };
+// one person or a list of people; each portrait is attached in order after the main character's picture
+const castOf = id => [CAST[id.replace(/^ev-/, '')] || END_CAST[id] || []].flat().map(k => PERSON[k]);
+const NTH = ['second', 'third', 'fourth'];
+const withCast = id => castOf(id).map((p, i) => ` The ${NTH[i]} attached picture shows ${p[1]}. This person also appears in the scene and must look like the ${NTH[i]} picture: the same face, hair and age.`).join('')
+  + (castOf(id).length ? ' These people are different people from the main character; the main character still looks like the first attached picture.' : '');
 // What she wears after debut, by kind of scene (the default is smart off-duty clothes).
 const WEAR = {
   stage: 'She wears a polished stage outfit with stage hair and makeup.',
   work: 'She wears stylish, camera-ready idol fashion with neat hair and makeup, not plain home clothes.',
 };
-const SCENE_WEAR = { acting: 'work', award: 'work', busking: 'stage', fansign: 'work', radio: 'work', anniversary: 'work', fanwar: 'work', dabindebut: 'work', reporterinterview: 'work', politics: 'work', juniorcopy: 'work', disband: 'work', cf: 'work', charity: 'work', renewal: 'work' };
-const wearOf = id => WEAR[SCENE_WEAR[id.replace(/^ev-/, '')]] || '';
+const SCENE_WEAR = { chart1: 'stage', chart4: 'work', lockedvote: 'work', slotfee: 'work', privateparty: 'stage', softban: 'work', group3: 'work', 'end-hollow': 'stage', 'end-whistle': 'work', acting: 'work', award: 'work', busking: 'stage', fansign: 'work', radio: 'work', anniversary: 'work', fanwar: 'work', dabindebut: 'work', reporterinterview: 'work', politics: 'work', juniorcopy: 'work', disband: 'work', cf: 'work', charity: 'work', renewal: 'work' };
+const wearOf = id => WEAR[SCENE_WEAR[id.replace(/^ev-/, '')] || SCENE_WEAR[id]] || '';
 
-const scene = (id, what, who) => ({ id, ref: castOf(id) ? [...REF, castOf(id)[0]] : REF, prompt: `One illustration for a story game about a K-pop idol's career in a fictional agency in Seoul. ${HER}${withCast(id)} ${who} ${wearOf(id)} Scene to show: ${what} Show one clear moment with the main character in the picture, cinematic framing, expressive faces. Everyone and everything is fictional. ${EXTRA[id] || ''} Wide landscape image, 16:9. ${STYLE}` });
+const scene = (id, what, who) => ({ id, ref: [...REF, ...castOf(id).map(p => p[0])], prompt: `One illustration for a story game about a K-pop idol's career in a fictional agency in Seoul. ${HER}${withCast(id)} ${who} ${wearOf(id)} Scene to show: ${what} Show one clear moment with the main character in the picture, cinematic framing, expressive faces. Everyone and everything is fictional. ${EXTRA[id] || ''} Wide landscape image, 16:9. ${STYLE}` });
 const face = (id, who) => ({ id, ref: ['ref-me'], prompt: `One character portrait for a story game, head and shoulders, facing the viewer, centred, soft plain background with a gentle colour gradient. The attached picture is only a drawing-style reference; draw a completely different person. The character is fictional: ${who} Square image, 1:1. ${STYLE}` });
 
 const RIVAL = {

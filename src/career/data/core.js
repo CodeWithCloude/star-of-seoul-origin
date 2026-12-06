@@ -24,11 +24,11 @@ export const DEBUT_RANK = 2;
 export const INCOME = [0, 0, 10, 20, 30, 45, 60, 80, 100];
 
 export const RIVALS = [
-  { id: 'queen', icon: '👑', host: 20 },
-  { id: 'ace', icon: '🔥', host: 35 },
-  { id: 'friend', icon: '🤝', host: 5 },
-  { id: 'reporter', icon: '📰', host: 10 },
-  { id: 'junior', icon: '🌱', host: 0, fromRank: 4 },
+  { id: 'queen', icon: 'crown', host: 20 },
+  { id: 'ace', icon: 'fire', host: 35 },
+  { id: 'friend', icon: 'trust', host: 5 },
+  { id: 'reporter', icon: 'news', host: 10 },
+  { id: 'junior', icon: 'sprout', host: 0, fromRank: 4 },
 ];
 export const SCHEMES = {
   rumor: { image: -6, heat: 8 },

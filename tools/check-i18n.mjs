@@ -16,8 +16,10 @@ import { RIVALS, RANKS, STATS, SCHEMES } from '../src/career/data/core.js';
 import { SPEAKER, SPEAKER_VARIANT, hasVariant } from '../src/career/data/talk.js';
 import { SPOTS, ACT_GAME } from '../src/career/spots.js';
 import { evPic, endPic } from '../src/career/cards.js';
+import { SCENES as TALKS, SPEAKERS } from '../src/career/data/scenes/index.js';
 
 const bad = [];
+const noSprite = new Set();
 const ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
 for (const [k, row] of Object.entries(ROWS)) {
   const [th, en] = row;
@@ -98,7 +100,36 @@ for (const k of ['lowHealth', 'highHeat', 'lowTrust', 'deadline', 'lowPop']) nee
 for (const k of ['scheme.blocked', 'friend.help', 'warn.health', 'contest.win', 'contest.lose', 'contest.none', 'log.rankup', 'log.ending', 'ui.reqFlag.titleTrack', 'ui.result.ok', 'ui.result.fail', 'modal.contest.win', 'modal.contest.lose']) need.add(k);
 img('cr-intro');
 
+// Conversation scenes of career events: speakers, jumps, the pick step and what is said after each choice.
+need.add('cs.skip');
+for (const [id, sc] of Object.entries(TALKS)) {
+  const ev = EVENTS.find(e => e.id === id), labels = new Set(sc.filter(x => x.label).map(x => x.label));
+  if (!ev) { bad.push(`talk ${id}: no such event`); continue; }
+  if (sc.filter(x => x.pick).length !== 1) bad.push(`talk ${id}: needs exactly one pick step`);
+  if (!sc.some(x => x.ask)) bad.push(`talk ${id}: needs at least one mid-talk choice (ask)`);
+  const before = sc.slice(0, sc.findIndex(x => x.pick)).filter(x => x.line).length;
+  if (before < 4) bad.push(`talk ${id}: only ${before} lines before the choices`);
+  sc.forEach((x, i) => {
+    if (x.line && x.who === 'me' && x.look) img('ch-me-' + x.look);
+    if (x.line && x.who && x.who !== 'me') {
+      const sp = SPEAKERS[x.who];
+      if (!sp) return bad.push(`talk ${id} step ${i}: unknown speaker "${x.who}"`);
+      if (!sp.spr) { need.add(sp.name); if (sp.face) img(sp.face); } else { need.add('c.' + x.who); if (!CAST[x.who]) bad.push(`talk ${id}: speaker ${x.who} has no colour`); }
+      const base = x.who, pic = x.look ? `${base}-${x.look}` : base;
+      if (sp.spr && [...ART.cut, ...ART.ch].includes(base)) img('ch-' + pic);
+      else if (sp.spr) noSprite.add(base);
+    }
+    for (const g of [x.goto, ...(x.ask || []).map(o => o.goto)]) if (g && !labels.has(g)) bad.push(`talk ${id} step ${i}: jump to unknown label "${g}"`);
+  });
+  ev.choices.forEach((c, i) => {
+    if (!labels.has('r' + i)) bad.push(`talk ${id}: no label r${i}`);
+    if (c.fail && !labels.has(`r${i}f`)) bad.push(`talk ${id}: choice ${i} can fail but there is no label r${i}f`);
+    if (!c.fail && labels.has(`r${i}f`)) bad.push(`talk ${id}: label r${i}f but choice ${i} cannot fail`);
+  });
+}
+if (noSprite.size) console.log('note: talk speakers without a sprite yet (a drawn placeholder shows):', [...noSprite].join(' '));
+
 for (const k of need) if (!(k in ROWS)) bad.push(`needed but missing: ${k}`);
 if (bad.length) console.log(bad.join('\n'));
-console.log(bad.length ? `FAIL: ${bad.length} problem(s)` : `OK: ${Object.keys(ROWS).length} keys in both languages, ${Object.keys(SCENES).length} scenes, ${EVENTS.length} events, ${ENDINGS.length} endings`);
+console.log(bad.length ? `FAIL: ${bad.length} problem(s)` : `OK: ${Object.keys(ROWS).length} keys in both languages, ${Object.keys(SCENES).length} scenes, ${EVENTS.length} events (${Object.keys(TALKS).length} as conversation scenes), ${ENDINGS.length} endings`);
 process.exit(bad.length ? 1 : 0);

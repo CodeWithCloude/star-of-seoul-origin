@@ -5,6 +5,7 @@ import { EVENTS } from './data/events.js';
 import { SPEAKER, SPEAKER_VARIANT, GREAT_CHANCE, GREAT_KEYS, pickLine, hasVariant } from './data/talk.js';
 
 export const AP_PER_TURN = 2;
+export const STORY_CHANCE = 0.4;
 const who = id => '@rival.' + id + '.name';
 
 // One-line warning shown on a dialogue card when something is close to going wrong.
@@ -57,6 +58,7 @@ export function meets(s, req) {
   for (const [k, v] of Object.entries(req)) {
     if (k === 'flag') { if (!s.flags[v]) return false; }
     else if (k === 'money') { if (s.money < v) return false; }
+    else if (k === 'evidence') { if (s.evidence < v) return false; }
     else if (s.stats[k] < v) return false;
   }
   return true;
@@ -101,13 +103,16 @@ function end(s, id) {
 function finalEnding(s) {
   const f = s.flags, fr = s.rivals.friend;
   if (f.ownLabel && s.rank >= 5) return 'label';
+  if (f.fake2 && !f.clean && s.rank >= 5) return 'hollow';   // a career held up by bought numbers
   if (s.rank >= 8) return 'legend';
   if (f.global && s.rank >= 6) return 'global';
   if (s.rank === 7) return 'national';
+  if (f.whistle && s.rank >= 3) return 'whistle';            // exposed the stream or rumour trade
   if (f.producer && s.rank >= 4) return 'producer';
   if (f.actor && s.rank >= 4) return 'actor';
   if (f.musical && s.rank >= 3) return 'musical';
   if (f.mc && s.rank >= 3) return 'mc';
+  if (f.reunion && s.rank >= 3 && s.rank <= 5) return 'reunion';
   if (s.rank === 6) return 'top';
   if (s.rank === 5) return 'center';
   if (f.duo && !fr.out && fr.host < 30 && s.rank >= 3) return 'duo';
@@ -189,7 +194,9 @@ export function endTurn(s, rng = Math.random) {
   } else if (s.turn % EVENT_EVERY === 0) {
     const pool = EVENTS.filter(e => !e.special && !s.seen.includes(e.id) && e.cond(s));
     if (pool.length) {
-      const e = pool[ri(rng, 0, pool.length - 1)];
+      const story = pool.filter(e => e.line);   // storyline parts that are due go first, most of the time
+      const from = story.length && rng() < STORY_CHANCE ? story : pool;
+      const e = from[ri(rng, 0, from.length - 1)];
       s.seen.push(e.id);
       s.pending.push({ type: 'event', id: e.id });
     }
@@ -214,9 +221,10 @@ export function chooseEvent(s, i, rng = Math.random) {
   apply(s, d);
   addLog(s, key);
   s.pending[0] = { type: 'result', k: key, d, ok };
-  if (s.ending) return end(s, s.ending);
+  if (s.ending) { end(s, s.ending); return ok; }
   const fail = failEnding(s);
   if (fail) { s.ending = fail; s.pending.push({ type: 'ending', id: fail }); addLog(s, 'log.ending', { end: '@end.' + fail + '.title' }); }
+  return ok; // whether the check passed (undefined: the choice was not open)
 }
 
 export function dismiss(s) {

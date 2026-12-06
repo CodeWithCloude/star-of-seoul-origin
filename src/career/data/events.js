@@ -2,8 +2,12 @@ import trainee from './packs/trainee.js';
 import rookie from './packs/rookie.js';
 import fame from './packs/fame.js';
 import people from './packs/people.js';
+import under from './packs/under.js';
+import bonds from './packs/bonds.js';
+import shady from './packs/shady.js';
 
-// Story events. choice: { check:[stat,min], ok:{changes}, fail:{changes}, req:{stat:min} }.
+// Story events. An event with `line` belongs to a running storyline and is favoured when it is due (engine.js STORY_CHANCE).
+// choice: { check:[stat,min], ok:{changes}, fail:{changes}, req:{stat:min} }.
 // Text keys: ev.<id>.title/.body/.c0/.c1 and ev.<id>.c<N>.ok / .fail
 export const EVENTS = [
   { id: 'evalweek', cond: s => s.rank <= 1, choices: [
@@ -68,9 +72,10 @@ function build(e) {
   }
   const cond = s => (!e.r || (s.rank >= e.r[0] && s.rank <= e.r[1])) && (!e.t || (s.turn >= e.t[0] && s.turn <= e.t[1]))
     && (!e.rival || !s.rivals[e.rival].out) && (!e.need || e.need(s));
-  return { id: e.id, img: e.img, cond, choices: e.c.map(({ check, ok, fail, req }) => ({ check, ok, fail, req })) };
+  return { id: e.id, img: e.img, line: e.line, cond, choices: e.c.map(({ check, ok, fail, req }) => ({ check, ok, fail, req })) };
 }
-for (const e of [...trainee, ...rookie, ...fame, ...people]) EVENTS.push(build(e));
+for (const e of [...trainee, ...rookie, ...fame, ...people, ...under, ...bonds, ...shady]) EVENTS.push(build(e));
 
 export const ENDINGS = ['legend', 'global', 'national', 'label', 'producer', 'actor', 'musical', 'mc', 'top', 'center', 'duo', 'steady', 'obscure',
-  'retire', 'wedding', 'trainer', 'abroad', 'freedom', 'disband', 'never_debut', 'dropped', 'faded', 'shelved', 'blacklist', 'scandal', 'collapse'];
+  'retire', 'wedding', 'trainer', 'abroad', 'freedom', 'disband', 'never_debut', 'dropped', 'faded', 'shelved', 'blacklist', 'scandal', 'collapse',
+  'whistle', 'reunion', 'hollow'];

@@ -1,5 +1,5 @@
-// Shared frame for mini-games: intro card → play → result card (grade, gains).
-// A game module exports play(area, cfg, finish(pct)) and grade(pct) → 0..3 (C B A S).
+// Shared frame for mini-games: intro card, play, result card (grade, gains).
+// A game module exports play(area, cfg, finish(pct)) and grade(pct) giving 0..3 (C B A S).
 // Testing: set window.SOS.auto = true and the games play themselves.
 import { t } from '../i18n.js';
 import { music, sfx } from '../audio.js';

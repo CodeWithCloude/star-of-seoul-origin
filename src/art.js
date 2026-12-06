@@ -1,10 +1,10 @@
 // Pictures: use the image file when data/art.js lists it, else a drawn placeholder.
 import { ART } from './data/art.js';
-import { CAST, BACKGROUNDS } from './data/cast.js';
+import { CAST } from './data/cast.js';
 
 export function bgHtml(id) {
   if (ART.bg.includes(id)) return `<img class="bgimg" src="assets/img/bg-${id}.webp" alt="">`;
-  return `<div class="bgph bg-${id}"><span>${BACKGROUNDS[id] || ''}</span></div>`;
+  return `<div class="bgph bg-${id}"></div>`;
 }
 
 // Uncut portraits (jpg with their own background) sit in a frame; cut ones (png) stand free.

@@ -104,3 +104,11 @@
 .songpick h4 em.cold{background:#5a6b8c44;color:#a9b6d3}
 .songpick .opt{max-width:none;font-size:14px;padding:8px 10px;text-align:left}
 .gsong{font-weight:700;color:var(--gold)}
+
+/* conversation scene over a career event (src/career/scene.js); reuses the Chapter 1 .spr-wrap .dlg .choices .opt */
+.cv.scene{padding:0;cursor:pointer}
+.scene .cvbg img{transition:filter .3s}
+.scene.soft .cvbg img{filter:blur(4px) brightness(.6)}
+.scene .skip{position:absolute;z-index:14;top:12px;right:12px;width:auto;padding:6px 14px;font-size:13px;opacity:.85}
+.scene .mepic.face{background-size:cover;background-position:50% 20%;border-color:var(--gold)}
+.scene .choices .opt{max-width:640px}

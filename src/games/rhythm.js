@@ -4,7 +4,7 @@ import { t } from '../i18n.js';
 import { playSong } from '../audio.js';
 
 const KEYS = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3, ArrowLeft: 0, ArrowDown: 1, ArrowUp: 2, ArrowRight: 3 };
-const COLORS = ['#ff5fa8', '#8f6bff', '#5fe3c0', '#ffd166'];
+const COLORS = ['#f4b740', '#f7f0e1', '#7ccf9f', '#ef6a57'];
 const PERFECT = 0.065, GOOD = 0.15, TRAVEL = 1.5; // seconds
 export const grade = pct => (pct >= 90 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0);
 
@@ -59,14 +59,14 @@ export async function play(area, cfg, finish) {
     c.clearRect(0, 0, W, H);
     for (let i = 0; i < 4; i++) {
       const x = x0 + i * lw, glow = Math.max(0, 1 - (now - flash[i]) / 0.18);
-      c.fillStyle = i % 2 ? '#1b1838cc' : '#151230cc'; c.fillRect(x, 0, lw, H);
+      c.fillStyle = i % 2 ? '#2b2622e6' : '#231f1ce6'; c.fillRect(x, 0, lw, H);
       if (glow > 0) { c.fillStyle = COLORS[i] + '55'; c.globalAlpha = glow; c.fillRect(x, 0, lw, H); c.globalAlpha = 1; }
       c.fillStyle = COLORS[i]; c.globalAlpha = 0.25 + glow * 0.6;
-      c.beginPath(); c.roundRect(x + 6, hitY + 14, lw - 12, 56, 12); c.fill(); c.globalAlpha = 1;
-      c.fillStyle = '#fff'; c.font = '700 20px system-ui'; c.textAlign = 'center';
+      c.beginPath(); c.roundRect(x + 6, hitY + 14, lw - 12, 56, 3); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = '#f7f0e1'; c.font = '700 20px system-ui'; c.textAlign = 'center';
       c.fillText('DFJK'[i], x + lw / 2, hitY + 49);
     }
-    c.fillStyle = '#fff'; c.fillRect(x0, hitY - 2, lw * 4, 4);
+    c.fillStyle = '#f7f0e1'; c.fillRect(x0, hitY - 2, lw * 4, 4);
     for (const n of notes) {
       const dt = n.t - now;
       if (dt > TRAVEL) break;
@@ -74,15 +74,15 @@ export async function play(area, cfg, finish) {
       const y = hitY - (dt / TRAVEL) * hitY;
       if (y > H + 20) continue;
       c.fillStyle = COLORS[n.lane]; c.globalAlpha = n.hit === 'miss' ? 0.25 : 1;
-      c.beginPath(); c.roundRect(x0 + n.lane * lw + 8, y - 11, lw - 16, 22, 11); c.fill(); c.globalAlpha = 1;
+      c.beginPath(); c.roundRect(x0 + n.lane * lw + 8, y - 11, lw - 16, 22, 3); c.fill(); c.globalAlpha = 1;
     }
     const a = 1 - (now - judgeAt) / 0.5;
     if (judge && a > 0) {
       c.globalAlpha = a; c.font = '800 30px system-ui'; c.textAlign = 'center';
-      c.fillStyle = judge === 'perfect' ? '#ffd166' : judge === 'good' ? '#5fe3c0' : '#ff6b6b';
+      c.fillStyle = judge === 'perfect' ? '#f4b740' : judge === 'good' ? '#7ccf9f' : '#ef6a57';
       c.fillText(t('g.rhythm.' + judge), W / 2, hitY - 70 - (1 - a) * 16); c.globalAlpha = 1;
     }
-    if (now < 0) { c.fillStyle = '#fff'; c.font = '800 54px system-ui'; c.textAlign = 'center'; c.fillText('♪', W / 2, H / 2); }
+    if (now < 0) { c.fillStyle = '#fff'; c.globalAlpha = 0.5 + 0.5 * Math.sin(now * 6); c.beginPath(); c.arc(W / 2, H / 2, 16, 0, 7); c.fill(); c.globalAlpha = 1; } // lead-in before the first note
   }
 
   const onKey = e => { if (e.code in KEYS && !e.repeat) { e.preventDefault(); press(KEYS[e.code]); } };

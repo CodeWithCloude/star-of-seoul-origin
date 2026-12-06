@@ -1,0 +1,1 @@
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (skills/disciplines/game-ui-ux) at commit 93d39af1870675611f2542b4aa417cd42b2314a0, Apache-2.0. Unmodified copy.

@@ -4,9 +4,10 @@ import { t, won } from './i18n.js';
 import { placeState, DAYS } from './state.js';
 import { mapHtml } from './art.js';
 import { music, sfx } from './audio.js';
+import { icon } from './icons.js';
 
 export function hudHtml(g) {
-  const slot = g.day >= DAYS ? t('hud.eval') : t('hud.slot' + g.slot);
+  const slot = icon(g.day >= DAYS ? 'star' : g.slot ? 'moon' : 'sun') + ' ' + (g.day >= DAYS ? t('hud.eval') : t('hud.slot' + g.slot));
   return `<div class="hud">
     <span class="chip day">${t('hud.day', { d: g.day, n: DAYS })}</span><span class="chip slot">${slot}</span>
     <span class="chip en"><i>${t('stat.energy')}</i><em class="bar"><em style="width:${g.energy}%"></em></em><b>${g.energy}</b></span>
@@ -24,16 +25,16 @@ export function mountMap(app, g, api) {
   const pins = () => PLACES.map(p => {
     const s = st(p);
     return `<button class="pin ${s.open ? 'open' : 'shut'} ${sel === p.id ? 'sel' : ''}" style="left:${p.x}%;top:${p.y}%" data-p="${p.id}" aria-disabled="${!s.open}">
-      <span class="dot">${p.icon}${s.open ? '' : '<i>🔒</i>'}</span><span class="nm">${t(`pl.${p.id}.name`)}</span></button>`;
+      <span class="dot">${icon(p.icon)}${s.open ? '' : `<i>${icon('lock')}</i>`}</span><span class="nm">${t(`pl.${p.id}.name`)}</span></button>`;
   }).join('');
 
   const info = () => {
     const p = PLACES.find(x => x.id === sel);
     if (!p) return `<p class="hint">${t('map.hint')}</p>`;
     const s = st(p);
-    return `<div class="inf ${s.open ? 'open' : 'shut'}"><div><h3>${p.icon} ${t(`pl.${p.id}.name`)}</h3><p>${t(`pl.${p.id}.desc`)}</p>
+    return `<div class="inf ${s.open ? 'open' : 'shut'}"><div><h3>${icon(p.icon)} ${t(`pl.${p.id}.name`)}</h3><p>${t(`pl.${p.id}.desc`)}</p>
       <p class="tags"><span class="tag">${t('map.game.' + (p.game || 'none'))}</span>${p.energy ? `<span class="tag warn">${t('map.cost', { n: p.energy })}</span>` : ''}</p></div>
-      ${s.open ? `<button class="btn primary go" data-go="${p.id}">${t('map.go')} ▶</button>` : `<div class="lock">🔒 ${t('map.shut')}<small>${why(s)}</small></div>`}</div>`;
+      ${s.open ? `<button class="btn primary go" data-go="${p.id}">${t('map.go')} ${icon('play')}</button>` : `<div class="lock">${icon('lock')} ${t('map.shut')}<small>${why(s)}</small></div>`}</div>`;
   };
 
   const draw = () => {

@@ -9,11 +9,14 @@ import { ACTIONS } from './data/actions.js';
 import { STATS, TOTAL_TURNS, DEBUT_RANK, DEBUT_DEADLINE, RENEWAL_TURN } from './data/core.js';
 import { AP_PER_TURN, blocked, doAction, endTurn, chooseEvent, dismiss } from './engine.js';
 import { SPOTS, ACT_GAME, GAME_MULT, HARD_FROM_RANK } from './spots.js';
-import { cardHtml, turnInfo } from './cards.js';
+import { cardHtml, turnInfo, evPic } from './cards.js';
+import { addPic } from '../store.js';
+import { hasScene, sceneHtml, playScene } from './scene.js';
 import { panelHtml, danger } from './panel.js';
 import { SONG_LIST, GENRES, HOT, COLD, TREND_ACTS, makeTrends, trendNow, trendLeft, trendMult } from './songs.js';
+import { icon } from '../icons.js';
 
-const SEASON_ICON = ['🌸', '☀️', '🍂', '❄️'];
+const SEASON_ICON = ['spring', 'sun', 'autumn', 'winter'];
 const act = id => ACTIONS.find(a => a.id === id);
 
 export function mountCareer(app, g, api) {
@@ -23,11 +26,11 @@ export function mountCareer(app, g, api) {
   const open = p => SPOTS[p.id].acts.some(id => !blocked(s, act(id)));
 
   const hud = () => `<div class="hud">
-    <span class="chip day">★ ${t('rank.' + s.rank)}</span><span class="chip money">💰 ${num(s.money)}</span>
+    <span class="chip day">${icon('star')} ${t('rank.' + s.rank)}</span><span class="chip money">${icon('coin')} ${num(s.money)}</span>
     <span class="chip ap">${'<u class="on"></u>'.repeat(s.ap)}${'<u></u>'.repeat(AP_PER_TURN - s.ap)} ${t('ui.ap', { n: num(s.ap) })}</span>
     ${STATS.map(k => `<span class="chip ${danger(s, k) ? 'danger' : ''}"><i>${t('stat.' + k)}</i><b>${num(s.stats[k])}</b></span>`).join('')}
-    <button class="chip more" data-cr="panel">📋 ${t('cr.status')}</button>
-    <span class="chip trend">${t('trend.now', { g: '@genre.' + trendNow(s), n: num(trendLeft(s)) })}</span></div>`;
+    <button class="chip more" data-cr="panel">${icon('board')} ${t('cr.status')}</button>
+    <span class="chip trend">${icon('fire')} ${t('trend.now', { g: '@genre.' + trendNow(s), n: num(trendLeft(s)) })}</span></div>`;
   const mark = (turn, key) => `<u style="left:${(turn - 1) / (TOTAL_TURNS - 1) * 100}%" title="${t(key)}"></u>`;
   const timeline = () => `<div class="timeline"><i style="width:${(s.turn - 1) / (TOTAL_TURNS - 1) * 100}%"></i>
     ${s.rank < DEBUT_RANK ? mark(DEBUT_DEADLINE, 'ui.mark.debut') : ''}${s.turn < RENEWAL_TURN ? mark(RENEWAL_TURN, 'ui.mark.renew') : ''}</div>`;
@@ -35,22 +38,22 @@ export function mountCareer(app, g, api) {
   const pins = () => PLACES.map(p => {
     const o = open(p);
     return `<button class="pin ${o ? 'open' : 'shut'} ${sel === p.id ? 'sel' : ''}" style="left:${p.x}%;top:${p.y}%" data-p="${p.id}" aria-disabled="${!o}">
-      <span class="dot">${p.icon}${o ? '' : '<i>🔒</i>'}</span><span class="nm">${t(`pl.${p.id}.name`)}</span></button>`;
+      <span class="dot">${icon(p.icon)}${o ? '' : `<i>${icon('lock')}</i>`}</span><span class="nm">${t(`pl.${p.id}.name`)}</span></button>`;
   }).join('');
 
   const actBtn = id => {
     const a = act(id), b = blocked(s, a);
     const why = b && b[0] !== 'need.wait' ? t(b[0], b[1] && { n: num(b[1].n) }) : '';
-    return `<div class="cact ${b ? 'shut' : 'open'}"><button class="do" data-do="${id}" ${b ? 'disabled' : ''}><span class="ico">${a.icon}</span>
-      <span class="txt"><b>${t(`act.${id}.name`)}</b><small class="${why ? 'why' : ''}">${why ? '🔒 ' + why : t(`act.${id}.hint`, a.h)}</small></span>
-      ${a.cost ? `<em>💰 ${num(a.cost)}</em>` : ''}</button>
-      ${ACT_GAME[id] && !b ? `<button class="play" data-play="${id}" title="${t('cr.play')}">🎮<small>${t('cr.play')}</small></button>` : ''}</div>`;
+    return `<div class="cact ${b ? 'shut' : 'open'}"><button class="do" data-do="${id}" ${b ? 'disabled' : ''}><span class="ico">${icon(a.icon)}</span>
+      <span class="txt"><b>${t(`act.${id}.name`)}</b><small class="${why ? 'why' : ''}">${why ? icon('lock') + ' ' + why : t(`act.${id}.hint`, a.h)}</small></span>
+      ${a.cost ? `<em>${icon('coin')} ${num(a.cost)}</em>` : ''}</button>
+      ${ACT_GAME[id] && !b ? `<button class="play" data-play="${id}" title="${t('cr.play')}">${icon('pad')}<small>${t('cr.play')}</small></button>` : ''}</div>`;
   };
-  const endBtn = () => `<button class="btn primary endturn ${s.ap === 0 ? 'pulse' : ''}" data-cr="end">${t('ui.endTurn')} ▶</button>`;
+  const endBtn = () => `<button class="btn primary endturn ${s.ap === 0 ? 'pulse' : ''}" data-cr="end">${t('ui.endTurn')} ${icon('play')}</button>`;
   const info = () => {
     const p = PLACES.find(x => x.id === sel);
     if (!p) return `<div class="crfoot"><p class="hint">${t('cr.hint')}</p>${endBtn()}</div>`;
-    return `<div class="crfoot"><div class="inf ${open(p) ? 'open' : 'shut'}"><div><h3>${p.icon} ${t(`pl.${p.id}.name`)}</h3>
+    return `<div class="crfoot"><div class="inf ${open(p) ? 'open' : 'shut'}"><div><h3>${icon(p.icon)} ${t(`pl.${p.id}.name`)}</h3>
       <div class="cacts">${SPOTS[p.id].acts.map(actBtn).join('')}</div></div></div>${endBtn()}</div>`;
   };
 
@@ -60,24 +63,30 @@ export function mountCareer(app, g, api) {
     const rows = GENRES.map(gn => {
       const songs = SONG_LIST.filter(x => x.genre === gn), m = trendMult(s, gn);
       if (!songs.length) return '';
-      const tag = !counts || m === 1 ? '' : `<em class="${m > 1 ? 'hot' : 'cold'}">${t(m > 1 ? 'trend.hot' : 'trend.cold', { n: num(m) })}</em>`;
-      return `<div class="genre ${counts && m > 1 ? 'hot' : ''}"><h4>${t('genre.' + gn)}${tag}</h4>${songs.map(x => `<button class="btn opt" data-song="${x.id}">♪ ${t('song.' + x.id)}</button>`).join('')}</div>`;
+      const tag = !counts || m === 1 ? '' : `<em class="${m > 1 ? 'hot' : 'cold'}">${m > 1 ? icon('fire') + ' ' : ''}${t(m > 1 ? 'trend.hot' : 'trend.cold', { n: num(m) })}</em>`;
+      return `<div class="genre ${counts && m > 1 ? 'hot' : ''}"><h4>${t('genre.' + gn)}${tag}</h4>${songs.map(x => `<button class="btn opt" data-song="${x.id}">${icon('music')} ${t('song.' + x.id)}</button>`).join('')}</div>`;
     }).join('');
     return `<div class="cv panel"><div class="songpick"><h3>${t('trend.pick')}</h3>
       <p>${counts ? t('trend.pick.stage', { g: '@genre.' + trendNow(s), hot: num(HOT), cold: num(COLD) }) : t('trend.pick.train')}</p>
       <div class="genres">${rows}</div><button class="btn" data-cr="nopick">${t('trend.cancel')}</button></div></div>`;
   };
 
+  let stopScene = null;
   function draw() {
     const head = s.pending[0];
+    if (stopScene) { stopScene(); stopScene = null; }
+    const talk = head && head.type === 'event' && !head.card && hasScene(head.id); // a conversation scene comes before the card
     if (head && head.type === 'ending') return api.careerEnd(head.id);
+    if (head && head.type === 'event') addPic(evPic(head.id)); // for the gallery
     const tense = s.stats.health < 30 || s.stats.heat >= 70 || (head && head.bad);
     music.setMood(tense ? 'tense' : head && head.type === 'event' ? 'calm' : 'day');
     app.innerHTML = `<div class="stage mapscr career">${api.controls()}
-      <header><h2>${SEASON_ICON[(s.turn - 1) % 4]} ${turnInfo(s)}</h2>${hud()}${timeline()}</header>
+      <header><h2>${icon(SEASON_ICON[(s.turn - 1) % 4])} ${turnInfo(s)}</h2>${hud()}${timeline()}</header>
       <div class="mapwrap"><div class="map">${mapHtml()}${pins()}</div></div>
       <footer id="inf">${info()}</footer>
-      ${head ? cardHtml(s, head, bg) : pick ? picker() : panel ? panelHtml(s) : ''}<div class="gamehost" id="gh" hidden></div></div>`;
+      ${talk ? sceneHtml(head.id) : head ? cardHtml(s, head, bg) : pick ? picker() : panel ? panelHtml(s) : ''}<div class="gamehost" id="gh" hidden></div></div>`;
+    if (talk) stopScene = playScene(app.querySelector('#scn'), s, head.id, {
+      save: api.save, done: draw, card: () => { head.card = true; api.save(); draw(); } });
   }
   draw();
 
@@ -120,5 +129,5 @@ export function mountCareer(app, g, api) {
     api.save(); draw();
   };
   app.addEventListener('click', onClick);
-  return () => app.removeEventListener('click', onClick);
+  return () => { if (stopScene) stopScene(); app.removeEventListener('click', onClick); };
 }
