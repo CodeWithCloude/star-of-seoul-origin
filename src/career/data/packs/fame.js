@@ -1,0 +1,105 @@
+// Event pack: fame and scandal. Format: see src/data/events.js.
+export default [
+  { id: 'brand', r: [4, 8],
+    th: ['ทูตแบรนด์', 'แบรนด์หรูจากต่างประเทศเสนอให้เธอเป็นทูต มีเงื่อนไขว่าต้องเลิกงานกับแบรนด์เล็กที่จ้างเธอมาตั้งแต่ยังไม่มีใครรู้จัก'],
+    en: ['Brand ambassador', 'A foreign luxury brand wants you as ambassador, on condition that you drop the small brand that hired you when nobody knew you.'],
+    c: [
+      { th: ['รับงานแบรนด์หรู', 'รูปของเธอขึ้นตึกในสี่เมือง เจ้าของแบรนด์เล็กส่งข้อความมาว่าเข้าใจ'], en: ['Take the luxury deal', 'Your photo went up on buildings in four cities. The small brand owner texted that she understood.'], ok: { money: 120, pop: 6, image: -4 } },
+      { th: ['อยู่กับแบรนด์เดิม', 'แบรนด์เล็กเอาเรื่องนี้ไปเล่า ยอดขายของเขาขึ้นสองเท่า'], en: ['Stay with the small brand', 'The small brand told the story. Their sales doubled.'], ok: { image: 6, money: 30 } } ] },
+  { id: 'plagiarism', r: [3, 8], need: s => !!s.song,
+    th: ['เพลงคล้าย', 'มีคนตัดคลิปเทียบเพลงที่เธอแต่งกับเพลงอินดี้เพลงหนึ่ง ท่อนฮุกคล้ายกันสี่โน้ต'],
+    en: ['A similar song', 'Someone posts a comparison of your song and an indie track. Four notes of the hook match.'],
+    c: [
+      { th: ['เปิดไฟล์ร่างทั้งหมดให้ดู (ไหวพริบ)', 'ไฟล์ร่างลงวันที่ก่อนเพลงนั้นออกหกเดือน นักแต่งเพลงอินดี้ออกมาบอกว่าบังเอิญ', 'วันที่ในไฟล์ไม่ช่วยอะไร คนบอกว่าแก้ได้'], en: ['Show all your draft files (savvy)', 'The drafts were dated six months before that track. The indie writer called it a coincidence.', 'The file dates convinced nobody. People said they can be edited.'], check: ['savvy', 40], ok: { image: 6, songQ: 5 }, fail: { heat: 12, image: -5 } },
+      { th: ['เงียบจนเรื่องซา', 'เรื่องเงียบในสองสัปดาห์ แต่คอมเมนต์ใต้เพลงยังมีคนถาม'], en: ['Stay quiet until it fades', 'It died down in two weeks, but people still ask under the song.'], ok: { heat: 6, pop: -3 } } ] },
+  { id: 'documentary', r: [4, 8],
+    th: ['กล้องตามหนึ่งเดือน', 'ช่องสารคดีขอตามถ่ายชีวิตเธอหนึ่งเดือน ทั้งในหอ ในรถ และหลังเวที'],
+    en: ['A month on camera', 'A documentary channel wants to follow you for a month: the dorm, the van, backstage.'],
+    c: [
+      { th: ['ให้ถ่ายทุกอย่าง (ภาพลักษณ์)', 'คนดูเห็นเธอกินข้าวกล่องบนพื้นห้องซ้อม ยอดผู้ติดตามขึ้นทุกวันที่ออกอากาศ', 'กล้องจับได้ตอนเธอเถียงกับผู้จัดการ ฉากนั้นถูกใช้เป็นตัวอย่างรายการ'], en: ['Let them film everything (image)', 'Viewers saw you eat lunch boxes on the practice room floor. Your followers rose every broadcast day.', 'The camera caught you arguing with your manager. That scene became the trailer.'], check: ['image', 50], ok: { pop: 10, image: 4 }, fail: { heat: 10, pop: 3 } },
+      { th: ['ให้ถ่ายเฉพาะเบื้องหลังเวที', 'สารคดีออกมาเรียบร้อย ไม่มีใครพูดถึงนาน'], en: ['Backstage only', 'The documentary came out tidy. Nobody talked about it for long.'], ok: { pop: 4 } } ] },
+  { id: 'hate', r: [3, 8],
+    th: ['พัสดุไม่มีชื่อผู้ส่ง', 'กล่องพัสดุถึงค่าย จ่าหน้าถึงเธอ ข้างในเป็นรูปของเธอที่ถูกกรีดทุกใบ'],
+    en: ['A parcel with no sender', 'A parcel reaches the agency addressed to you. Inside are photos of you, every one slashed.'],
+    c: [
+      { th: ['แจ้งความ', 'ตำรวจตามเจอคนส่งในหนึ่งเดือน มีข่าวสั้น ๆ ออกไป'], en: ['File a police report', 'Police traced the sender within a month. A short news item ran.'], ok: { heat: 3, health: 4 } },
+      { th: ['ทิ้งกล่องแล้วไม่พูดถึง', 'เธอเลิกเปิดพัสดุเอง และเริ่มนอนเปิดไฟ'], en: ['Throw it out and say nothing', 'You stopped opening parcels yourself and began sleeping with the light on.'], ok: { health: -6, image: 2 } } ] },
+  { id: 'politics', r: [4, 8],
+    th: ['คำถามนอกสคริปต์', 'ในงานแถลงข่าว นักข่าวคนหนึ่งถามความเห็นของเธอเรื่องที่คนทั้งประเทศกำลังเถียงกัน'],
+    en: ['An off-script question', 'At a press event a reporter asks your opinion on the issue the whole country is arguing about.'],
+    c: [
+      { th: ['ตอบตามที่คิด (ภาพลักษณ์)', 'คำตอบสั้นและสุภาพ คนสองฝั่งต่างบอกว่าเธอพูดดี', 'ประโยคหนึ่งถูกตัดไปพาดหัว สปอนเซอร์สองรายขอพักโฆษณา'], en: ['Say what you think (image)', 'Your answer was short and polite. Both sides said you spoke well.', 'One sentence was cut into a headline. Two sponsors paused their ads.'], check: ['image', 55], ok: { image: 6, pop: 3 }, fail: { heat: 15, pop: -6 } },
+      { th: ['บอกว่าขอไม่ตอบ', 'พิธีกรรีบถามคำถามถัดไป'], en: ['Say you would rather not answer', 'The host hurried to the next question.'], ok: { savvy: 2, pop: -1 } } ] },
+  { id: 'award', r: [4, 8],
+    th: ['โหวตรางวัล', 'เธอเข้าชิงรางวัลใหญ่ปลายปี คะแนนครึ่งหนึ่งมาจากโหวตที่ต้องซื้อ ค่ายขอให้เธอชวนแฟนโหวต'],
+    en: ['Award voting', 'You are nominated for a major year-end award. Half the score is paid voting, and the agency wants you to push fans to vote.'],
+    c: [
+      { th: ['บอกแฟนว่าไม่ต้องทุ่มเงิน', 'เธอไม่ได้รางวัล แฟนคลับทำเสื้อที่พิมพ์ประโยคนั้นของเธอ'], en: ['Tell fans not to spend on it', 'You did not win. Your fans printed that sentence on shirts.'], ok: { image: 7, trust: -5 } },
+      { th: ['ชวนแฟนโหวต', 'เธอได้รางวัล มีแฟนโพสต์ใบเสร็จยอดสูงจนคนนอกตกใจ'], en: ['Ask fans to vote', 'You won. Some fans posted receipts large enough to shock outsiders.'], ok: { pop: 6, money: 40, image: -3 } } ] },
+  { id: 'overseas', r: [5, 8],
+    th: ['ซิงเกิลต่างประเทศ', 'ค่ายเพลงต่างประเทศชวนเธอไปอัดซิงเกิลภาษาอังกฤษ ต้องอยู่ที่นั่นสามเดือนและหายจากงานในประเทศ'],
+    en: ['An overseas single', 'A foreign label invites you to record an English single. Three months there, away from all work at home.'],
+    c: [
+      { th: ['ไป (ฝีมือ)', 'เพลงเข้าชาร์ตต่างประเทศ รายการตอนเช้าที่นั่นเชิญเธอไปร้องสด', 'เพลงเงียบ และแฟนในประเทศเริ่มตามวงอื่น'], en: ['Go (skill)', 'The song charted abroad. A morning show there had you sing live.', 'The song went nowhere, and fans at home started following other groups.'], check: ['skill', 60], ok: { flag: 'global', pop: 12, health: -10 }, fail: { pop: -4, health: -10, money: -50 } },
+      { th: ['อยู่ในประเทศ', 'ผู้บริหารบอกว่าตัดสินใจถูกแล้ว'], en: ['Stay home', 'The executives said it was the right call.'], ok: { pop: 3, trust: 3 } } ] },
+  { id: 'musical', r: [3, 8],
+    th: ['บทนำมิวสิคัล', 'คณะมิวสิคัลใหญ่เสนอบทนำให้เธอ แสดงสดสัปดาห์ละหกรอบ ไม่มีเสียงอัดช่วย'],
+    en: ['A musical lead', 'A major musical company offers you the lead. Six live shows a week, no backing track.'],
+    c: [
+      { th: ['รับบท (ฝีมือ)', 'นักวิจารณ์ที่มาเพื่อเขียนตำหนิกลับเขียนชม', 'รอบแรกเสียงเธอไม่ถึงที่นั่งชั้นบน แต่เธอเล่นจนครบทุกรอบ'], en: ['Take the role (skill)', 'A critic who came to pan you wrote praise instead.', 'On opening night your voice did not reach the balcony, but you played every show to the end.'], check: ['skill', 55], ok: { flag: 'musical', pop: 6, image: 5, health: -8 }, fail: { flag: 'musical', image: -3, health: -8 } },
+      { th: ['ปฏิเสธ', 'บทนั้นไปอยู่กับนักแสดงละครเวทีอาชีพ'], en: ['Decline', 'The role went to a career stage actor.'], ok: { health: 4 } } ] },
+  { id: 'mcjob', r: [3, 8],
+    th: ['พิธีกรประจำ', 'รายการเพลงประจำสัปดาห์เสนอให้เธอเป็นพิธีกรประจำหนึ่งปี ต้องอ่านสคริปต์สดทุกสัปดาห์'],
+    en: ['Regular host', 'A weekly music show offers you a one-year hosting slot, reading live script every week.'],
+    c: [
+      { th: ['รับ (ไหวพริบ)', 'เธอแก้สถานการณ์ตอนไฟดับกลางรายการได้ สถานีต่อสัญญาให้ทันที', 'เธออ่านชื่อวงผิดสองสัปดาห์ติด แต่ก็ได้ประสบการณ์'], en: ['Accept (savvy)', 'You covered smoothly when the lights went out mid-show. The station renewed you on the spot.', 'You misread a group name two weeks running, but you learned the job.'], check: ['savvy', 50], ok: { flag: 'mc', pop: 8, money: 60 }, fail: { flag: 'mc', pop: 1, image: -2 } },
+      { th: ['ไม่รับ', 'เธอใช้วันนั้นของทุกสัปดาห์ในห้องซ้อม'], en: ['Decline', 'You spent that day of every week in the practice room.'], ok: { skill: 3 } } ] },
+  { id: 'producejr', r: [4, 8], need: s => !!s.song || s.stats.skill >= 60,
+    th: ['เพลงให้รุ่นน้อง', 'ค่ายขอให้เธอทำเพลงเดบิวต์ให้วงรุ่นน้อง เธอมีทำนองหนึ่งที่เก็บไว้สำหรับตัวเอง'],
+    en: ['A song for the juniors', 'The agency asks you to produce the debut song for a junior group. You have one melody you were saving for yourself.'],
+    c: [
+      { th: ['ให้ทำนองนั้นกับรุ่นน้อง', 'เพลงนั้นทำให้วงรุ่นน้องได้ที่หนึ่ง ชื่อของเธออยู่ในช่องผู้แต่ง'], en: ['Give them that melody', 'The song took the juniors to number one. Your name is in the writer credits.'], ok: { flag: 'producer', trust: 6, image: 4, health: -8 } },
+      { th: ['เก็บไว้ทำเพลงตัวเอง', 'ค่ายจ้างนักแต่งเพลงข้างนอกแทน'], en: ['Keep it for your own song', 'The agency hired an outside writer instead.'], ok: { songQ: 6, trust: -4 } } ] },
+  { id: 'stalkercar', r: [3, 8],
+    th: ['รถคันสีเทา', 'รถคันสีเทาขับตามรถตู้ของเธอมาสามวันแล้ว วันนี้ตามมาถึงทางด่วน'],
+    en: ['The grey car', 'A grey car has followed your van for three days. Today it follows onto the expressway.'],
+    c: [
+      { th: ['ให้คนขับเข้าสถานีตำรวจ', 'รถคันนั้นขับเลยไป ตำรวจจดทะเบียนไว้'], en: ['Have the driver pull into a police station', 'The car drove past. The police took down the plate.'], ok: { health: 3, heat: 3 } },
+      { th: ['ให้คนขับเร่งหนี (สุขภาพ)', 'รถตู้ทิ้งห่างได้ที่ทางลง', 'รถตู้เบียดราวกั้น เธอไหล่กระแทก'], en: ['Tell the driver to lose it (health)', 'The van shook it off at the exit ramp.', 'The van scraped the guardrail. Your shoulder took the hit.'], check: ['health', 40], ok: { health: -5 }, fail: { health: -20, heat: 8 } } ] },
+  { id: 'leak', r: [3, 8],
+    th: ['เดโม่หลุด', 'เดโม่เพลงคัมแบ็กหลุดลงเน็ตก่อนกำหนดสามสัปดาห์ มีไม่กี่คนที่ถือไฟล์นี้'],
+    en: ['A leaked demo', 'The comeback demo leaks three weeks early. Only a few people ever had the file.'],
+    c: [
+      { th: ['ปล่อยเพลงจริงทันที (ฝีมือ)', 'เพลงจริงดีกว่าเดโม่มาก คนที่ฟังเดโม่แล้วกลับมาฟังซ้ำ', 'เพลงออกมาโดยยังไม่ได้ซ้อมเวที สัปดาห์แรกเละ'], en: ['Release the real song now (skill)', 'The real track was far better than the demo. Those who heard the leak came back to listen.', 'The song came out before stage rehearsals. The first week was a mess.'], check: ['skill', 55], ok: { pop: 8 }, fail: { pop: -2, trust: -3 } },
+      { th: ['เลื่อนคัมแบ็กแล้วหาคนปล่อย', 'เธอได้รายชื่อเครื่องที่เปิดไฟล์ครั้งสุดท้าย'], en: ['Delay the comeback and find the leaker', 'You got the list of devices that last opened the file.'], ok: { evidence: 25, pop: -4 } } ] },
+  { id: 'burnout', r: [3, 8],
+    th: ['เช้าที่ไม่อยากร้องเพลง', 'เธอตื่นมาแล้วนั่งอยู่ขอบเตียงสี่สิบนาที รถตู้รออยู่ข้างล่าง'],
+    en: ['A morning without a song', 'You wake up and sit on the edge of the bed for forty minutes. The van is waiting downstairs.'],
+    c: [
+      { th: ['ขอพักหนึ่งเดือน', 'เธอกลับบ้าน นอน กินข้าวฝีมือแม่ แล้วกลับมาโดยไม่ต้องมีใครเรียก'], en: ['Ask for a month off', 'You went home, slept, ate your mother\'s cooking, and came back without being called.'], ok: { health: 25, pop: -6, trust: -4 } },
+      { th: ['ลงไปขึ้นรถ', 'เธอทำงานครบทุกคิว และจำวันนั้นไม่ได้เลย'], en: ['Go down to the van', 'You worked every slot that day and remember none of it.'], ok: { health: -12, pop: 3 } } ] },
+  { id: 'fanwar', r: [3, 8], rival: 'queen',
+    th: ['แฟนคลับทะเลาะกัน', 'แฟนของเธอกับแฟนของยุน ซอราเถียงกันเรื่องยอดขายจนติดเทรนด์สองวัน'],
+    en: ['A fan war', 'Your fans and Yoon Seora\'s fans have fought over sales numbers for two days, and it is trending.'],
+    c: [
+      { th: ['ขอให้แฟนของตัวเองหยุด', 'เทรนด์หายในคืนนั้น ซอราส่งดอกไม้มาที่ห้องแต่งตัวโดยไม่มีการ์ด'], en: ['Ask your fans to stop', 'The trend was gone that night. Seora sent flowers to your dressing room, with no card.'], ok: { image: 5, host_queen: -8, pop: -2 } },
+      { th: ['ไม่พูดอะไร', 'ยอดขายของเธอขึ้นเพราะแฟนอยากเอาชนะ ซอราเดินผ่านเธอโดยไม่ทัก'], en: ['Say nothing', 'Your sales rose because fans wanted to win. Seora walked past without a greeting.'], ok: { pop: 3, host_queen: 10, heat: 5 } } ] },
+  { id: 'tax', r: [4, 8],
+    th: ['คำแนะนำจากนักบัญชี', 'นักบัญชีคนใหม่บอกว่ามีวิธีทำให้เธอจ่ายภาษีน้อยลงครึ่งหนึ่ง โดยตั้งบริษัทในชื่อญาติ'],
+    en: ['Advice from the accountant', 'A new accountant says you could halve your tax by setting up a company in a relative\'s name.'],
+    c: [
+      { th: ['ทำตามนั้น', 'เงินเหลือเยอะขึ้นจริง และมีจดหมายจากสรรพากรตามมา'], en: ['Do it', 'You kept much more money, and a letter from the tax office followed.'], ok: { money: 120, heat: 15 } },
+      { th: ['จ่ายเต็ม', 'ปลายปีชื่อของเธออยู่ในรายชื่อผู้เสียภาษีดีเด่น'], en: ['Pay in full', 'At year-end your name was on the model taxpayer list.'], ok: { image: 3, money: -40 } } ] },
+  { id: 'hometown', r: [3, 8],
+    th: ['กลับบ้านเกิด', 'เธอกลับบ้านครั้งแรกในสามปี เทศบาลแขวนป้ายต้อนรับและตั้งเวทีไว้ที่ลานตลาด'],
+    en: ['Going home', 'You go home for the first time in three years. The town hung a welcome banner and set up a stage in the market square.'],
+    c: [
+      { th: ['ขึ้นเวทีร้องให้ฟรี', 'ครูประจำชั้นสมัยประถมยืนอยู่แถวหน้า'], en: ['Get on stage and sing for free', 'Your primary school teacher stood in the front row.'], ok: { image: 6, pop: 3, health: -4 } },
+      { th: ['ขออยู่กับครอบครัวเงียบ ๆ', 'เธอนั่งปอกผลไม้กับยายทั้งบ่าย'], en: ['Ask for quiet time with family', 'You peeled fruit with your grandmother all afternoon.'], ok: { health: 10 } } ] },
+  { id: 'duet', r: [3, 8], rival: 'friend',
+    th: ['ร้องคู่', 'นักร้องรุ่นใหญ่ชวนเธอร้องคู่ในอัลบั้มครบรอบของเขา และบอกว่าพาใครมาร้องด้วยก็ได้'],
+    en: ['A duet', 'A veteran singer invites you onto his anniversary album and says you may bring someone along.'],
+    c: [
+      { th: ['ร้องคู่กับเขา (ฝีมือ)', 'เพลงนั้นถูกเปิดในร้านกาแฟทั้งฤดูหนาว', 'เสียงของเธอถูกกลบ นักวิจารณ์เขียนว่ายังไม่ถึง'], en: ['Sing with him (skill)', 'The song played in cafes all winter.', 'Your voice was drowned out. Critics wrote that you are not there yet.'], check: ['skill', 55], ok: { pop: 9, image: 4 }, fail: { pop: 2, image: -2 } },
+      { th: ['ชวนฮัน ดาบินมาร้องด้วย', 'ดาบินร้องท่อนประสานจนนักร้องรุ่นใหญ่ขอเบอร์ผู้จัดการ'], en: ['Bring Han Dabin along', 'Dabin sang the harmony so well that the veteran asked for her manager\'s number.'], ok: { flag: 'duo', host_friend: -15, pop: 4 } } ] },
+];

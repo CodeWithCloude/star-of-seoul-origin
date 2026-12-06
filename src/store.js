@@ -1,5 +1,5 @@
 // Browser storage: prefs (language, music on/off), the current run, endings seen.
-const K = { prefs: 'sos-origin.prefs', save: 'sos-origin.save', book: 'sos-origin.endings' };
+const K = { prefs: 'sos-origin.prefs', save: 'sos-origin.save', book: 'sos-origin.book' };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } };
 
@@ -9,4 +9,5 @@ export const loadGame = () => { const g = read(K.save, null); return g && g.v ==
 export const saveGame = g => write(K.save, g);
 export const clearGame = () => { try { localStorage.removeItem(K.save); } catch { /* ignore */ } };
 export const loadBook = () => read(K.book, []);
-export function addEnding(id) { const b = loadBook(); if (!b.includes(id)) { b.push(id); write(K.book, b); } }
+// Returns true when the ending is new to the book.
+export function addEnding(id) { const b = loadBook(); if (b.includes(id)) return false; b.push(id); write(K.book, b); return true; }

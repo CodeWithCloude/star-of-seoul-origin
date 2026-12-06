@@ -9,6 +9,12 @@ import { BGM } from '../src/data/music.js';
 import { CHARTS } from '../src/data/charts.js';
 import { ART } from '../src/data/art.js';
 import { existsSync } from 'node:fs';
+import { ACTIONS } from '../src/career/data/actions.js';
+import { EVENTS, ENDINGS } from '../src/career/data/events.js';
+import { RIVALS, RANKS, STATS, SCHEMES } from '../src/career/data/core.js';
+import { SPEAKER, SPEAKER_VARIANT, hasVariant } from '../src/career/data/talk.js';
+import { SPOTS, ACT_GAME } from '../src/career/spots.js';
+import { evPic, endPic } from '../src/career/cards.js';
 
 const bad = [];
 const ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
@@ -24,7 +30,7 @@ for (const p of PLACES) { need.add(`pl.${p.id}.name`); need.add(`pl.${p.id}.desc
 for (const id of Object.keys(CAST)) need.add('c.' + id);
 for (const k of ['dance', 'vocal', 'charm', 'energy', 'money', 'jiwoo', 'yuna', 'doha']) need.add('stat.' + k);
 for (const k of ['slot0', 'slot1', 'day', 'energy', 'eval', 'notyet']) need.add('why.' + k);
-for (const e of ['center', 'member', 'trainee']) { need.add(`end.${e}.title`); need.add(`end.${e}.body`); }
+for (const e of ['center', 'member', 'trainee']) { need.add(`ch1.${e}.title`); need.add(`ch1.${e}.body`); }
 for (const gm of ['rhythm', 'pitch', 'memory']) { need.add(`g.${gm}.title`); need.add(`g.${gm}.how`); }
 for (const k of ['perfect', 'good', 'miss']) need.add('g.rhythm.' + k);
 for (let i = 0; i < 4; i++) need.add('grade.' + i);
@@ -52,10 +58,42 @@ for (const [id, steps] of Object.entries(SCENES)) {
 for (const p of PLACES) for (const g of [{ slot: 0, day: 1, flags: {}, visits: { [p.id]: 1 } }, { slot: 1, day: 3, flags: {}, visits: { [p.id]: 2 } }, { slot: 1, day: 3, flags: { yunaNight: 1 }, visits: { [p.id]: 3 } }]) {
   const sc = p.scene(g); if (!SCENES[sc]) bad.push(`place ${p.id}: no scene "${sc}"`);
 }
-for (const f of [...Object.values(BGM), ...Object.values(CHARTS).map(c => c.file), ...ART.bg.map(b => `assets/img/bg-${b}.webp`), ...[...ART.ch, ...ART.cut].map(c => `assets/img/ch-${c}.webp`), ...ART.end.map(e => `assets/img/end-${e}.webp`)]) if (!here(f)) bad.push(`missing file: ${f}`);
+for (const f of [...Object.values(BGM), ...Object.values(CHARTS).map(c => c.file), ...ART.bg.map(b => `assets/img/bg-${b}.webp`), ...[...ART.ch, ...ART.cut].map(c => `assets/img/ch-${c}.webp`), ...ART.ch1.map(e => `assets/img/ch1-${e}.webp`)]) if (!here(f)) bad.push(`missing file: ${f}`);
 for (const d of [1, 2, 3, 4]) if (!SCENES['night' + d]) bad.push(`no scene night${d}`);
+
+// Career phase: every action, event, ending, rival, rank, stat and speaker has its text and its picture.
+const img = f => { if (!here(`assets/img/${f}.webp`)) bad.push(`missing file: assets/img/${f}.webp`); };
+for (const a of ACTIONS) {
+  need.add(`act.${a.id}.name`).add(`act.${a.id}.hint`);
+  if (!SPEAKER[a.id]) bad.push(`action ${a.id}: no speaker`);
+  if (!Object.keys(ROWS).some(k => k.startsWith(`talk.${a.id}.`))) bad.push(`action ${a.id}: no dialogue lines`);
+  if (!Object.values(SPOTS).some(sp => sp.acts.includes(a.id))) bad.push(`action ${a.id}: not on the map`);
+}
+for (const [id, sp] of Object.entries(SPOTS)) {
+  if (!PLACES.some(p => p.id === id)) bad.push(`spot ${id}: no such place`);
+  if (!ART.bg.includes(sp.bg)) bad.push(`spot ${id}: no backdrop "${sp.bg}"`);
+  for (const a of sp.acts) if (!ACTIONS.some(x => x.id === a)) bad.push(`spot ${id}: unknown action "${a}"`);
+}
+for (const p of PLACES) if (!SPOTS[p.id]) bad.push(`place ${p.id}: nothing to do there in the career phase`);
+for (const [a, gm] of Object.entries(ACT_GAME)) if (gm.game === 'rhythm' && !CHARTS[gm.song]) bad.push(`action ${a}: unknown song "${gm.song}"`);
+for (const e of EVENTS) {
+  need.add(`ev.${e.id}.title`).add(`ev.${e.id}.body`); img(evPic(e.id));
+  e.choices.forEach((c, i) => { need.add(`ev.${e.id}.c${i}`).add(`ev.${e.id}.c${i}.ok`); if (c.fail) need.add(`ev.${e.id}.c${i}.fail`); });
+}
+for (const e of ENDINGS) { need.add(`end.${e}.title`).add(`end.${e}.body`); img(endPic(e)); }
+for (const r of RIVALS) { need.add(`rival.${r.id}.name`).add(`rival.${r.id}.role`).add(`stat.host`); img('rv-' + r.id); if (!hasVariant('taunt', r.id)) bad.push(`rival ${r.id}: no taunt lines`); }
+for (const who of new Set([...Object.values(SPEAKER), ...Object.values(SPEAKER_VARIANT)])) if (who !== 'me' && !RIVALS.some(r => r.id === who)) { need.add('npc.' + who); img('npc-' + who); }
+RANKS.forEach((_, i) => need.add('rank.' + i));
+for (const k of [...STATS, 'money', 'songQ', 'evidence', 'hostAll']) need.add('stat.' + k);
+for (const k of Object.keys(SCHEMES)) need.add('scheme.' + k);
+for (let i = 0; i < 4; i++) need.add('season.' + i);
+for (const k of ['sure', 'high', 'mid', 'low', 'none']) need.add('ui.odds.' + k);
+for (const k of ['wait', 'ap', 'money', 'debut', 'health', 'rival', 'evidence', 'song', 'friend']) need.add('need.' + k);
+for (const k of ['lowHealth', 'highHeat', 'lowTrust', 'deadline', 'lowPop']) need.add('note.' + k);
+for (const k of ['scheme.blocked', 'friend.help', 'warn.health', 'contest.win', 'contest.lose', 'contest.none', 'log.rankup', 'log.ending', 'ui.reqFlag.titleTrack', 'ui.result.ok', 'ui.result.fail', 'modal.contest.win', 'modal.contest.lose']) need.add(k);
+img('cr-intro');
 
 for (const k of need) if (!(k in ROWS)) bad.push(`needed but missing: ${k}`);
 if (bad.length) console.log(bad.join('\n'));
-console.log(bad.length ? `FAIL: ${bad.length} problem(s)` : `OK: ${Object.keys(ROWS).length} keys in both languages, ${Object.keys(SCENES).length} scenes`);
+console.log(bad.length ? `FAIL: ${bad.length} problem(s)` : `OK: ${Object.keys(ROWS).length} keys in both languages, ${Object.keys(SCENES).length} scenes, ${EVENTS.length} events, ${ENDINGS.length} endings`);
 process.exit(bad.length ? 1 : 0);

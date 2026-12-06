@@ -1,0 +1,105 @@
+// Event pack: rookie and working idol years. Format: see src/data/events.js.
+export default [
+  { id: 'debutstage', r: [2, 2],
+    th: ['ไมค์ดับ', 'เวทีแรกในชีวิต ท่อนที่สองของเพลง ไมค์ของเธอเงียบไปเฉย ๆ'],
+    en: ['Dead mic', 'Your first stage ever. In the second verse your microphone simply goes silent.'],
+    c: [
+      { th: ['ร้องสดต่อโดยไม่ใช้ไมค์ (ฝีมือ)', 'เสียงของเธอไปถึงแถวหลัง คลิปนั้นมีคนดูมากกว่าตัวเพลง', 'ไม่มีใครได้ยินเธอ กล้องตัดไปที่คนอื่น'], en: ['Keep singing without it (skill)', 'Your voice reached the back row. That clip got more views than the song itself.', 'Nobody heard you. The camera cut to someone else.'], check: ['skill', 40], ok: { pop: 10, image: 3 }, fail: { pop: -3 } },
+      { th: ['เต้นต่อและรอทีมงาน', 'ทีมงานวิ่งมาเปลี่ยนไมค์ให้ทันท่อนสุดท้าย'], en: ['Keep dancing and wait for staff', 'A staff member ran in and swapped the mic in time for the last part.'], ok: { trust: 3, pop: 2 } } ] },
+  { id: 'fansign', r: [2, 3],
+    th: ['แฟนไซน์ครั้งแรก', 'ห้องจัดงานวางเก้าอี้ไว้ร้อยตัว มีคนมาสิบสองคน'],
+    en: ['The first fan sign', 'The room has a hundred chairs. Twelve people came.'],
+    c: [
+      { th: ['คุยกับทุกคนจนหมดเวลา', 'เธอจำชื่อได้ครบสิบสองคน งานหน้าพวกเขาพาเพื่อนมา'], en: ['Talk with each one until time runs out', 'You remembered all twelve names. Next time they brought friends.'], ok: { image: 5, pop: 3 } },
+      { th: ['ถ่ายคลิปสนุก ๆ ลงโซเชียล', 'คลิปมีคนดูเยอะ มีคนถามว่าทำไมเก้าอี้ว่างขนาดนั้น'], en: ['Film something fun for social media', 'The clip did well. Some asked why so many chairs were empty.'], ok: { pop: 5, heat: 2 } } ] },
+  { id: 'musicshow', r: [2, 4],
+    th: ['คิวอัดตีสาม', 'รายการเพลงนัดอัดล่วงหน้าตอนตีสาม วงรุกกี้ได้คิวแรกเสมอ'],
+    en: ['Call time: 3 a.m.', 'The music show pre-records at three in the morning. Rookie groups always go first.'],
+    c: [
+      { th: ['ไปถึงก่อนเวลาเพื่อซ้อมตำแหน่ง', 'ผู้กำกับเวทีบอกทีมงานว่าวงนี้ทำงานง่าย'], en: ['Arrive early to rehearse positions', 'The stage director told the crew this group was easy to work with.'], ok: { skill: 3, trust: 3, health: -8 } },
+      { th: ['นอนในรถจนถึงคิว', 'เธอได้นอนสองชั่วโมงเต็ม'], en: ['Sleep in the van until your call', 'You got two full hours of sleep.'], ok: { health: 5 } } ] },
+  { id: 'nickname', r: [2, 5],
+    th: ['ฉายาใหม่', 'ภาพเธอหลับคาโต๊ะในรายการกลายเป็นมีม แฟนเริ่มเรียกเธอด้วยฉายาที่เธอไม่ชอบ'],
+    en: ['A new nickname', 'A shot of you asleep at a table on a show became a meme. Fans started using a nickname you dislike.'],
+    c: [
+      { th: ['เล่นตามมุก (ไหวพริบ)', 'เธอเอาฉายานั้นมาตั้งชื่อไลฟ์ คนดูเพิ่มสามเท่า', 'เธอพยายามเล่นมุก แต่ทุกคนเห็นว่าฝืน'], en: ['Play along (savvy)', 'You named your livestream after it. Viewers tripled.', 'You tried to joke about it, but everyone could tell it was forced.'], check: ['savvy', 35], ok: { pop: 7 }, fail: { pop: 2, image: -2 } },
+      { th: ['ขอให้เลิกเรียก', 'แฟนส่วนใหญ่เลิก แต่มีคนบอกว่าเธอเล่นด้วยไม่ได้'], en: ['Ask them to stop', 'Most fans stopped, but some said you cannot take a joke.'], ok: { image: -3, heat: 3, health: 2 } } ] },
+  { id: 'radio', r: [2, 5], rival: 'ace',
+    th: ['วิทยุรอบดึก', 'ดีเจถามสดว่าในวงเธอสนิทกับใครน้อยที่สุด'],
+    en: ['Late-night radio', 'Live on air, the DJ asks which member you are least close to.'],
+    c: [
+      { th: ['ตอบกลาง ๆ', 'ดีเจเปลี่ยนเรื่อง ไม่มีใครตัดคลิปนี้ไปลง'], en: ['Give a neutral answer', 'The DJ moved on. Nobody clipped it.'], ok: { savvy: 3 } },
+      { th: ['เล่าเรื่องตลกของมีแรในหอ (ไหวพริบ)', 'มีแรส่งข้อความมาว่าเล่าได้ดี คนฟังชอบทั้งคู่', 'เรื่องที่เล่าฟังเหมือนแฉ มีแรไม่พูดกับเธอทั้งสัปดาห์'], en: ['Tell a funny dorm story about Mirae (savvy)', 'Mirae texted that you told it well. Listeners liked you both.', 'The story sounded like an exposé. Mirae did not speak to you all week.'], check: ['savvy', 38], ok: { pop: 6, host_ace: -5 }, fail: { host_ace: 10, heat: 4 } } ] },
+  { id: 'hairdye', r: [2, 5],
+    th: ['สีผมคัมแบ็ก', 'คอนเซปต์ใหม่ให้เธอฟอกผมเป็นสีเงิน ช่างบอกว่าต้องฟอกสามรอบ'],
+    en: ['Comeback hair', 'The new concept has you bleached to silver. The stylist says it takes three rounds.'],
+    c: [
+      { th: ['ฟอก', 'รูปทีเซอร์ของเธอติดเทรนด์ หนังศีรษะแสบไปสองสัปดาห์'], en: ['Bleach it', 'Your teaser photo trended. Your scalp stung for two weeks.'], ok: { visual: 6, health: -5 } },
+      { th: ['ขอใส่วิก', 'ผู้กำกับคอนเซปต์ไม่พอใจ แต่บนเวทีไม่มีใครดูออก'], en: ['Ask for a wig', 'The concept director was unhappy, but on stage nobody could tell.'], ok: { visual: 2, trust: -4, health: 2 } } ] },
+  { id: 'settlement', r: [2, 4],
+    th: ['ใบแจ้งรายได้', 'ใบแจ้งรายได้ฉบับแรกมาถึง บรรทัดสุดท้ายติดลบ ค่าฝึก ค่าหอ ค่าชุดถูกหักทั้งหมด'],
+    en: ['The first statement', 'Your first earnings statement arrives. The bottom line is negative: training, dorm and outfits are all deducted.'],
+    c: [
+      { th: ['ขอดูรายการค่าใช้จ่าย (ไหวพริบ)', 'เธอเจอรายการที่หักซ้ำสองครั้ง ฝ่ายบัญชีคืนเงินให้', 'ฝ่ายบัญชีบอกว่าเด็กใหม่ไม่ควรถามมาก'], en: ['Ask for the itemized costs (savvy)', 'You found an item charged twice. Accounting paid it back.', 'Accounting said rookies should not ask so many questions.'], check: ['savvy', 40], ok: { money: 50, savvy: 3 }, fail: { trust: -6 } },
+      { th: ['เซ็นรับ', 'ผู้จัดการบอกว่าปีหน้าจะดีขึ้น'], en: ['Sign it', 'The manager said next year would be better.'], ok: { trust: 3 } } ] },
+  { id: 'fancafe', r: [2, 6],
+    th: ['จดหมายถึงแฟน', 'ค่ายอยากให้เธอเขียนจดหมายลงแฟนคาเฟ่ทุกสัปดาห์ ตารางงานไม่มีช่องว่างเลย'],
+    en: ['Letters to fans', 'The agency wants a weekly letter from you on the fan cafe. Your schedule has no gaps at all.'],
+    c: [
+      { th: ['เขียนเองทุกฉบับ', 'เธอพิมพ์ในรถตู้ตอนตีหนึ่ง แฟนจับได้ว่าเป็นคำของเธอจริง'], en: ['Write every one yourself', 'You typed them in the van at 1 a.m. Fans could tell the words were yours.'], ok: { pop: 5, image: 3, health: -5 } },
+      { th: ['ให้ทีมงานเขียนแทน (ไหวพริบ)', 'เธออ่านแก้ทุกฉบับก่อนลง ไม่มีใครสงสัย', 'ทีมงานพิมพ์ชื่อเมมเบอร์ผิด แฟนรู้ทันทีว่าไม่ใช่เธอ'], en: ['Have staff write them (savvy)', 'You edited each one before posting. Nobody suspected.', 'Staff misspelled a member name. Fans knew at once it was not you.'], check: ['savvy', 35], ok: { pop: 3 }, fail: { image: -6, heat: 6 } } ] },
+  { id: 'choreochange', r: [2, 6],
+    th: ['ท่าใหม่', 'นักออกแบบท่าเต้นเพิ่มท่าทิ้งตัวลงเข่าในท่อนฮุก ต้องทำซ้ำแปดครั้งต่อเพลง'],
+    en: ['A new move', 'The choreographer adds a knee drop to the hook. Eight times per song.'],
+    c: [
+      { th: ['เต้นตามนั้น (สุขภาพ)', 'ท่านั้นกลายเป็นท่าที่คนเต้นตามทั้งประเทศ', 'เข่าซ้ายบวมหลังเวทีที่สาม'], en: ['Do it as written (health)', 'The move became the one the whole country copied.', 'Your left knee swelled after the third stage.'], check: ['health', 55], ok: { pop: 7, health: -10 }, fail: { health: -25 } },
+      { th: ['ขอปรับท่า', 'นักออกแบบท่าไม่พอใจ แต่เปลี่ยนเป็นท่าหมุนให้'], en: ['Ask to change it', 'The choreographer was displeased but swapped it for a turn.'], ok: { skill: 2, trust: -3 } } ] },
+  { id: 'busking', r: [2, 3],
+    th: ['เวทีหน้าห้าง', 'ค่ายส่งวงไปเล่นโปรโมตหน้าห้าง มีคนหยุดดูไม่ถึงยี่สิบคน'],
+    en: ['A stage outside the mall', 'The agency sends the group to promote outside a mall. Fewer than twenty people stop to watch.'],
+    c: [
+      { th: ['ลงไปเต้นกับคนดู', 'เด็กคนหนึ่งเต้นตามเธอจนจบเพลง แม่ของเด็กถ่ายคลิปไว้'], en: ['Step down and dance with them', 'A child danced along with you to the end. The mother filmed it.'], ok: { pop: 6, image: 3, health: -5 } },
+      { th: ['เล่นตามคิวให้จบ', 'วงเล่นครบสามเพลง แล้วขึ้นรถกลับ'], en: ['Finish the set as planned', 'The group played three songs and got back in the van.'], ok: { pop: 2 } } ] },
+  { id: 'outfit', r: [2, 6],
+    th: ['ชุดเวที', 'ชุดเวทีที่ส่งมาสั้นจนยกแขนไม่ได้ สไตลิสต์บอกว่าผู้บริหารเลือกเอง'],
+    en: ['The stage outfit', 'The outfit that arrives is so short you cannot raise your arms. The stylist says the executives chose it.'],
+    c: [
+      { th: ['ใส่ตามนั้น', 'รูปจากเวทีถูกแชร์เยอะ เธอเต้นได้ครึ่งเดียวของที่ซ้อมมา'], en: ['Wear it', 'Photos from the stage were shared widely. You danced half of what you rehearsed.'], ok: { pop: 4, health: -3, heat: 3 } },
+      { th: ['ขอให้แก้ชุด', 'สไตลิสต์เย็บผ้าเพิ่มให้ในคืนเดียว และบอกว่าขอบคุณที่พูด'], en: ['Ask to alter it', 'The stylist sewed on extra fabric overnight and thanked you for speaking up.'], ok: { image: 4, trust: -3 } } ] },
+  { id: 'membersick', r: [2, 6],
+    th: ['ขาดไปหนึ่งคน', 'เมมเบอร์เสียงหลักเป็นไข้ก่อนขึ้นเวทีสด ผู้จัดการถามว่าใครร้องท่อนสูงแทนได้'],
+    en: ['One short', 'The main vocalist has a fever before a live stage. The manager asks who can cover the high part.'],
+    c: [
+      { th: ['รับท่อนนั้น (ฝีมือ)', 'เธอร้องถึงโน้ตสุดท้าย เมมเบอร์ที่ป่วยส่งสติกเกอร์ร้องไห้มาให้', 'เสียงเธอแตกตรงโน้ตสูง คลิปนั้นถูกเปิดวนในรายการตลก'], en: ['Take the part (skill)', 'You hit the last note. The sick member sent you a crying sticker.', 'Your voice cracked on the high note. A comedy show replayed the clip.'], check: ['skill', 45], ok: { pop: 8, trust: 4 }, fail: { pop: -2, health: -6 } },
+      { th: ['ขอให้เปิดเสียงที่อัดไว้', 'เวทีผ่านไปเรียบร้อย มีคนสังเกตว่าท่อนนั้นไม่มีใครขยับปาก'], en: ['Ask to use the recorded track', 'The stage went smoothly. Some noticed nobody was mouthing that part.'], ok: { trust: -2, image: -2 } } ] },
+  { id: 'yearend', r: [2, 6],
+    th: ['เวทีปลายปี', 'เวทีรวมศิลปินปลายปีให้วงของเธอ 90 วินาที ออกอากาศทั่วประเทศ'],
+    en: ['The year-end stage', 'The year-end festival gives your group 90 seconds, broadcast nationwide.'],
+    c: [
+      { th: ['เตรียมท่าเปิดพิเศษ (ฝีมือ)', 'สิบวินาทีแรกของเธอถูกตัดไปลงทุกช่องข่าวบันเทิง', 'เธอลื่นตอนลงจากท่ายก ลุกขึ้นมาเต้นต่อจนจบ'], en: ['Prepare a special opening (skill)', 'Your first ten seconds ran on every entertainment news show.', 'You slipped coming down from the lift, got up, and finished the song.'], check: ['skill', 50], ok: { pop: 12 }, fail: { pop: 2, health: -8 } },
+      { th: ['เล่นเพลงเดิมให้แน่นที่สุด', 'ไม่มีจุดพลาด คนดูจำชื่อวงได้'], en: ['Play the usual song as tight as possible', 'No mistakes. Viewers remembered the group name.'], ok: { pop: 5 } } ] },
+  { id: 'airport', r: [2, 7],
+    th: ['สนามบินตอนหกโมงเช้า', 'เธอลงจากเครื่องโดยไม่ได้แต่งหน้า ประตูขาออกมีกล้องรออยู่สามสิบตัว'],
+    en: ['The airport at 6 a.m.', 'You get off the plane without makeup. Thirty cameras wait at the arrival gate.'],
+    c: [
+      { th: ['เดินออกไปแล้วยิ้มทัก (วิชวล)', 'รูปหน้าสดของเธอขึ้นหน้าแรกของเว็บข่าว', 'รูปที่ออกมาถูกเอาไปเทียบกับรูปบนเวที'], en: ['Walk out and smile (visual)', 'Your bare-faced photo made the front page of the news site.', 'The photos were put side by side with your stage photos.'], check: ['visual', 45], ok: { pop: 6 }, fail: { pop: 1, image: -2 } },
+      { th: ['ใส่แมสก์แล้วก้มหน้าเดิน', 'ไม่มีรูปไหนใช้ได้ นักข่าวเขียนว่าเธอดูเหนื่อย'], en: ['Mask on, head down', 'No photo was usable. Reporters wrote that you looked tired.'], ok: { heat: 2, health: 2 } } ] },
+  { id: 'livemistake', r: [2, 7],
+    th: ['พูดผิดในไลฟ์', 'ระหว่างไลฟ์เธอเรียกชื่อสปอนเซอร์ผิดเป็นชื่อคู่แข่งของเขา มีคนดูอยู่สี่หมื่นคน'],
+    en: ['A slip on stream', 'On a livestream you call the sponsor by its competitor\'s name. Forty thousand people are watching.'],
+    c: [
+      { th: ['ขอโทษตรงนั้นเลย', 'สปอนเซอร์ส่งของมาให้พร้อมการ์ดว่าไม่เป็นไร'], en: ['Apologize right there', 'The sponsor sent a gift with a card saying it was fine.'], ok: { image: 3, pop: -1 } },
+      { th: ['จบไลฟ์แล้วลบคลิป (ไหวพริบ)', 'คลิปหายก่อนมีใครอัดไว้', 'คลิปที่ถูกลบกลายเป็นเรื่องใหญ่กว่าคำที่พูดผิด'], en: ['End the stream and delete it (savvy)', 'The clip was gone before anyone recorded it.', 'The deleted clip became a bigger story than the slip itself.'], check: ['savvy', 40], ok: { heat: 1 }, fail: { heat: 10, image: -4 } } ] },
+  { id: 'subunit', r: [2, 6], rival: 'ace',
+    th: ['ยูนิตสองคน', 'ค่ายจะทำยูนิตย่อยสองคน คือเธอกับคัง มีแร อัดเพลงด้วยกันหนึ่งเดือนเต็ม'],
+    en: ['A two-member unit', 'The agency plans a sub-unit of two: you and Kang Mirae, a full month in the studio together.'],
+    c: [
+      { th: ['รับ (ฝีมือ)', 'เสียงของสองคนเข้ากันดีกว่าที่ใครคิด มีแรซื้อข้าวให้เธอเป็นครั้งแรก', 'มีแรต้องอัดท่อนของเธอใหม่ให้ทุกคืน'], en: ['Accept (skill)', 'Your voices blended better than anyone expected. Mirae bought you a meal for the first time.', 'Mirae had to re-record your parts every night.'], check: ['skill', 45], ok: { pop: 9, host_ace: -8 }, fail: { pop: 2, host_ace: 8 } },
+      { th: ['ปฏิเสธ', 'ค่ายให้มีแรออกเดี่ยวแทน'], en: ['Decline', 'The agency gave Mirae a solo instead.'], ok: { trust: -4, host_ace: 3, health: 3 } } ] },
+  { id: 'fanproject', r: [2, 7],
+    th: ['ป้ายวันเกิด', 'แฟนคลับรวมเงินกันขึ้นป้ายวันเกิดของเธอที่สถานีรถไฟใต้ดิน'],
+    en: ['A birthday billboard', 'Your fans pooled money for a birthday ad of you in a subway station.'],
+    c: [
+      { th: ['ไปถ่ายรูปกับป้าย', 'เธอไปตอนตีห้า แปะโน้ตขอบคุณไว้ที่มุมป้าย'], en: ['Go take a photo with it', 'You went at 5 a.m. and stuck a thank-you note on the corner.'], ok: { pop: 6, image: 2 } },
+      { th: ['ขอให้ปีหน้าบริจาคแทน', 'ปีต่อมามีห้องสมุดเล็ก ๆ ในชื่อแฟนคลับของเธอ'], en: ['Ask them to donate next year instead', 'The next year there was a small library in your fan club\'s name.'], ok: { image: 7, pop: 1 } } ] },
+];

@@ -1,0 +1,105 @@
+// Event pack: trainee years. Format: see src/data/events.js (th/en = [title, body]; choice th/en = [label, ok text, fail text]).
+export default [
+  { id: 'roommate', r: [0, 1],
+    th: ['รูมเมตคนใหม่', 'เด็กฝึกคนใหม่ย้ายเข้าห้อง คืนแรกเธอได้ยินเสียงสะอื้นจากเตียงชั้นบนจนเกือบเช้า'],
+    en: ['The new roommate', 'A new trainee moved into your room. On the first night you hear sobbing from the top bunk until almost morning.'],
+    c: [
+      { th: ['ลุกขึ้นไปนั่งคุยด้วย', 'คุยกันเรื่องบ้านจนฟ้าสาง เช้านั้นเธอเต้นตาปรือ'], en: ['Get up and talk', 'You talked about home until dawn and danced half asleep that morning.'], ok: { health: -5, image: 4, host_friend: -5 } },
+      { th: ['ใส่หูฟังแล้วนอน', 'เธอหลับสนิท รูมเมตไม่ทักเธออีกหลายวัน'], en: ['Put in earbuds and sleep', 'You slept soundly. The roommate did not greet you for days.'], ok: { health: 5 } } ] },
+  { id: 'vocalcoach', r: [0, 1],
+    th: ['เสียงธรรมดา', 'ครูสอนร้องฟังเธอจบแล้วพูดว่า เสียงแบบนี้มีเป็นร้อยคนในตึกนี้'],
+    en: ['An ordinary voice', 'The vocal coach hears you out and says there are a hundred voices like yours in this building.'],
+    c: [
+      { th: ['ขอเรียนเพิ่มหลังเลิก (สุขภาพ)', 'สองเดือนต่อมาครูให้เธอร้องนำในคลาส', 'เสียงแหบจนต้องหยุดร้องหนึ่งสัปดาห์'], en: ['Ask for extra lessons (health)', 'Two months later the coach had you lead the class.', 'Your voice went hoarse and you had to stop singing for a week.'], check: ['health', 45], ok: { skill: 7, health: -8 }, fail: { skill: 2, health: -15 } },
+      { th: ['หันไปเน้นเต้นแทน', 'ครูเต้นย้ายเธอขึ้นมาแถวหน้า'], en: ['Focus on dance instead', 'The dance teacher moved you to the front row.'], ok: { skill: 3, visual: 2 } } ] },
+  { id: 'phoneban', r: [0, 1],
+    th: ['เก็บมือถือ', 'ผู้จัดการถือกล่องเดินเก็บมือถือทุกห้อง บอกว่าจะคืนให้หลังเดบิวต์'],
+    en: ['Phones collected', 'The manager walks room to room with a box, collecting phones. You get them back after debut, he says.'],
+    c: [
+      { th: ['ส่งให้', 'ผู้จัดการจดชื่อเธอไว้ในกลุ่มเด็กที่ไม่มีปัญหา'], en: ['Hand it over', 'The manager put your name on the no-trouble list.'], ok: { trust: 5 } },
+      { th: ['ส่งเครื่องเก่า เก็บเครื่องจริงไว้ (ไหวพริบ)', 'เธอยังได้ดูว่าวงการข้างนอกทำอะไรกัน', 'เครื่องสั่นกลางประชุมหอ'], en: ['Hand in an old one, keep the real one (savvy)', 'You could still watch what the industry outside was doing.', 'It buzzed in the middle of a dorm meeting.'], check: ['savvy', 30], ok: { savvy: 3, pop: 3 }, fail: { trust: -8, heat: 4 } } ] },
+  { id: 'parents', r: [0, 1],
+    th: ['สายจากแม่', 'แม่โทรมาบอกว่าเพื่อนรุ่นเดียวกันเริ่มสอบเข้ามหาวิทยาลัยกันแล้ว ถามว่าเมื่อไรจะกลับบ้าน'],
+    en: ['A call from Mom', 'Mom calls to say your old classmates are taking university exams, and asks when you are coming home.'],
+    c: [
+      { th: ['ขออีกหนึ่งปี', 'แม่เงียบไปนาน แล้วบอกว่าจะส่งกิมจิไปให้'], en: ['Ask for one more year', 'Mom was quiet for a long time, then said she would send kimchi.'], ok: { image: 2, trust: 2, health: -3 } },
+      { th: ['ลงเรียนภาคค่ำไปด้วย', 'เธออ่านหนังสือบนรถไฟเที่ยวสุดท้ายทุกคืน'], en: ['Take night classes too', 'You read textbooks on the last train every night.'], ok: { savvy: 5, health: -10 } } ] },
+  { id: 'leaderpick', r: [0, 1], rival: 'ace',
+    th: ['หัวหน้าทีมประเมิน', 'ครูแบ่งทีมสำหรับการประเมินรวม แล้วถามว่าใครจะเป็นหัวหน้าทีม ทั้งห้องเงียบ'],
+    en: ['Team leader', 'The teacher splits the room into teams for the group evaluation and asks who will lead. Nobody answers.'],
+    c: [
+      { th: ['ยกมือ (ไหวพริบ)', 'ทีมของเธอซ้อมตรงเวลาทุกวัน ครูจดชื่อไว้', 'ทีมทะเลาะกันเรื่องแบ่งท่อน มีแรบอกว่าเธอคุมไม่อยู่'], en: ['Raise your hand (savvy)', 'Your team practiced on time every day. The teacher noted your name.', 'The team fought over parts. Mirae said you could not hold it together.'], check: ['savvy', 30], ok: { trust: 6, image: 4 }, fail: { image: -4, host_ace: 8 } },
+      { th: ['เสนอชื่อคัง มีแร', 'มีแรหันมามองเธอครู่หนึ่งแล้วพยักหน้า'], en: ['Nominate Kang Mirae', 'Mirae looked at you for a moment, then nodded.'], ok: { host_ace: -12, trust: -2 } } ] },
+  { id: 'latenight', r: [0, 1],
+    th: ['ห้องซ้อมตอนตีสอง', 'เธอนอนไม่หลับ ห้องซ้อมชั้นสามยังไม่ได้ล็อก'],
+    en: ['The practice room at 2 a.m.', 'You cannot sleep. The practice room on the third floor is still unlocked.'],
+    c: [
+      { th: ['ลงไปซ้อม', 'เธอเต้นท่อนที่ติดอยู่ได้ครบเป็นครั้งแรก'], en: ['Go down and practice', 'For the first time you got through the part you kept failing.'], ok: { skill: 6, health: -10 } },
+      { th: ['นอนต่อ', 'เช้านั้นเธอตื่นก่อนนาฬิกาปลุก'], en: ['Stay in bed', 'That morning you woke before the alarm.'], ok: { health: 8 } } ] },
+  { id: 'cut', r: [0, 1],
+    th: ['เตียงที่ว่างลง', 'รายชื่อประเมินติดที่บอร์ด เด็กฝึกเตียงข้าง ๆ เก็บของลงกระเป๋าโดยไม่พูดอะไร'],
+    en: ['An empty bed', 'The evaluation list is on the board. The trainee in the next bed packs her bag without a word.'],
+    c: [
+      { th: ['เดินไปส่งที่สถานี', 'เธอถือกระเป๋าให้จนถึงชานชาลา แล้ววิ่งกลับมาซ้อมสาย'], en: ['Walk her to the station', 'You carried her bag to the platform, then ran back late for practice.'], ok: { image: 5, health: -3 } },
+      { th: ['ไปซ้อมตามเวลา', 'ตอนกลับมาถึงห้อง เตียงนั้นพับผ้าห่มไว้เรียบร้อย'], en: ['Go to practice on time', 'When you got back, the blanket on that bed was neatly folded.'], ok: { skill: 3, image: -2 } } ] },
+  { id: 'scoutrival', r: [0, 1],
+    th: ['นามบัตรจากค่ายอื่น', 'ผู้ชายคนหนึ่งดักรอเธอหน้าร้านสะดวกซื้อ ยื่นนามบัตรของค่ายคู่แข่ง บอกว่าที่นั่นเดบิวต์ได้เร็วกว่า'],
+    en: ['A card from another agency', 'A man stops you outside the convenience store and hands you a rival agency card. You would debut faster there, he says.'],
+    c: [
+      { th: ['ปฏิเสธและเล่าให้ผู้จัดการฟัง', 'ผู้จัดการรายงานขึ้นไป ผู้บริหารจำชื่อเธอได้'], en: ['Refuse and tell your manager', 'The manager reported it upward. The executives remembered your name.'], ok: { trust: 8 } },
+      { th: ['ไปคุยดูก่อน (ไหวพริบ)', 'เธอไม่ย้าย แต่ได้ค่ารถกลับมาและรู้ว่าค่ายอื่นจ่ายเท่าไร', 'มีคนเห็นเธอเดินออกจากตึกนั้น'], en: ['Hear him out (savvy)', 'You did not move, but came back with travel money and knowing what other agencies pay.', 'Someone saw you walk out of that building.'], check: ['savvy', 35], ok: { money: 60, savvy: 3 }, fail: { trust: -12, heat: 6 } } ] },
+  { id: 'shoes', r: [0, 1],
+    th: ['รองเท้าพื้นหลุด', 'พื้นรองเท้าเต้นคู่เดียวของเธอหลุดออกกลางเพลง'],
+    en: ['The sole comes off', 'The sole of your only pair of dance shoes comes off in the middle of a song.'],
+    c: [
+      { th: ['ซื้อคู่ใหม่ 25', 'คู่ใหม่ยึดพื้นดี เธอหมุนตัวได้เร็วขึ้น'], en: ['Buy a new pair for 25', 'The new pair grips the floor and your turns got faster.'], req: { money: 25 }, ok: { money: -25, skill: 3 } },
+      { th: ['พันเทปแล้วใช้ต่อ', 'ทีมงานเห็นรองเท้าพันเทปของเธอทุกวัน เท้าเธอพองทั้งสองข้าง'], en: ['Tape them and keep going', 'The staff saw your taped shoes every day. You got blisters on both feet.'], ok: { health: -6, image: 2 } } ] },
+  { id: 'monthlyvideo', r: [0, 1], rival: 'ace',
+    th: ['คลิปเด็กฝึก', 'ค่ายจะปล่อยคลิปซ้อมของเด็กฝึกเป็นครั้งแรก ท่อนเปิดยังไม่มีเจ้าของ'],
+    en: ['The trainee video', 'The agency will release a trainee practice video for the first time. Nobody owns the opening part yet.'],
+    c: [
+      { th: ['ขอท่อนเปิด (วิชวล)', 'ภาพหยุดช่วงสามวินาทีแรกของเธอถูกแชร์ไปทั่ว', 'กล้องจับได้ตอนเธอหลุดจังหวะ มีแรมองมาจากแถวหลัง'], en: ['Ask for the opening (visual)', 'A freeze-frame of your first three seconds was shared everywhere.', 'The camera caught you off the beat. Mirae watched from the back row.'], check: ['visual', 30], ok: { pop: 8 }, fail: { pop: 1, host_ace: 6 } },
+      { th: ['ยืนแถวหลัง', 'คนดูที่ตาดีถามในคอมเมนต์ว่าคนซ้ายสุดเป็นใคร'], en: ['Stand in the back row', 'A few sharp-eyed viewers asked in the comments who the one on the far left was.'], ok: { trust: 2, pop: 2 } } ] },
+  { id: 'language', r: [0, 2],
+    th: ['คลาสภาษา', 'ค่ายเปิดคลาสภาษาอังกฤษและญี่ปุ่นตอนเจ็ดโมงเช้า ไม่บังคับ'],
+    en: ['Language class', 'The agency opens English and Japanese classes at seven in the morning. Not mandatory.'],
+    c: [
+      { th: ['ไปเรียนทุกเช้า', 'เธอแนะนำตัวได้สามภาษาโดยไม่ต้องดูโพย'], en: ['Go every morning', 'You can now introduce yourself in three languages without notes.'], ok: { savvy: 6, health: -4 } },
+      { th: ['เอาเวลาไปซ้อม', 'ครูภาษาเช็กชื่อแล้วเว้นช่องของเธอว่างไว้'], en: ['Use the time to practice', 'The language teacher took attendance and left your box empty.'], ok: { skill: 4, trust: -3 } } ] },
+  { id: 'trainerharsh', r: [0, 1],
+    th: ['ต่อหน้าทุกคน', 'ครูเต้นหยุดเพลงแล้วชี้มาที่เธอ บอกว่าเต้นแบบนี้กลับบ้านไปเลยดีกว่า'],
+    en: ['In front of everyone', 'The dance teacher stops the music, points at you, and says you might as well go home dancing like that.'],
+    c: [
+      { th: ['ก้มหน้าแล้วเต้นใหม่', 'เธอเต้นท่อนเดิมอีกสี่สิบรอบจนครูเลิกมอง'], en: ['Lower your head and go again', 'You danced the same part forty more times until the teacher stopped watching.'], ok: { skill: 4, health: -5 } },
+      { th: ['ถามว่าต้องแก้ตรงไหน (ไหวพริบ)', 'ครูจับไหล่เธอจัดท่าให้ทีละจุด', 'ครูบอกว่าถ้าต้องให้บอกก็ไม่ต้องเป็นไอดอล'], en: ['Ask what to fix (savvy)', 'The teacher took your shoulders and fixed the pose point by point.', 'The teacher said if you need to be told, you should not be an idol.'], check: ['savvy', 28], ok: { skill: 6, trust: 3 }, fail: { trust: -5 } } ] },
+  { id: 'debutlineup', r: [0, 1], t: [6, 12],
+    th: ['รายชื่อที่ยังไม่ประกาศ', 'มีข่าวลือในหอว่ารายชื่อเดบิวต์ออกแล้ว และยังเหลือที่ว่างหนึ่งที่'],
+    en: ['The list nobody has seen', 'Word in the dorm is that the debut lineup is set, with one spot still open.'],
+    c: [
+      { th: ['ขอเข้าพบผู้บริหาร (ไว้ใจ)', 'ผู้บริหารไม่ตอบ แต่วันต่อมาเธอถูกเรียกไปถ่ายรูปทดลอง', 'เลขาบอกว่าผู้บริหารไม่ว่าง และจดชื่อเธอไว้'], en: ['Ask to see the executives (trust)', 'They gave no answer, but the next day you were called in for test photos.', 'The secretary said they were busy and wrote your name down.'], check: ['trust', 30], ok: { trust: 4, pop: 4 }, fail: { trust: -6 } },
+      { th: ['ทำเป็นไม่รู้ แล้วซ้อมหนักขึ้น', 'เธอเป็นคนสุดท้ายที่ออกจากห้องซ้อมทุกคืน'], en: ['Pretend not to know and practice harder', 'You were the last one out of the practice room every night.'], ok: { skill: 5, health: -6 } } ] },
+  { id: 'streetcast', r: [0, 1],
+    th: ['เปิดหมวกวันอาทิตย์', 'เพื่อนเก่าชวนไปร้องเพลงเปิดหมวกที่ย่านมหาวิทยาลัย กฎค่ายห้ามเด็กฝึกแสดงข้างนอก'],
+    en: ['Sunday busking', 'An old friend invites you to busk near the university. Agency rules ban trainees from performing outside.'],
+    c: [
+      { th: ['ไป (ฝีมือ)', 'คนมุงเต็มทางเดิน มีคนถ่ายคลิปไว้โดยไม่รู้ว่าเธอเป็นใคร', 'มีคนดูสิบคน และหนึ่งในนั้นเป็นทีมงานค่าย'], en: ['Go (skill)', 'A crowd filled the walkway. Someone filmed you without knowing who you were.', 'Ten people watched, and one of them worked for the agency.'], check: ['skill', 28], ok: { pop: 7, money: 20, heat: 3 }, fail: { pop: 1, trust: -5 } },
+      { th: ['ไม่ไป', 'เธอส่งข้อความไปขอโทษเพื่อน แล้วไปซักผ้า'], en: ['Stay in', 'You texted your friend an apology and did laundry.'], ok: { trust: 3 } } ] },
+  { id: 'sickday', r: [0, 2],
+    th: ['ไข้ขึ้นวันถ่ายโปรไฟล์', 'ปรอทขึ้น 38.6 เช้าวันถ่ายรูปโปรไฟล์ชุดแรก สตูดิโอจองไว้วันเดียว'],
+    en: ['A fever on photo day', 'The thermometer reads 38.6 on the morning of your first profile shoot. The studio is booked for one day only.'],
+    c: [
+      { th: ['ไปถ่าย', 'ช่างภาพบอกว่าตาเธอดูมีเรื่องเล่า เธอกลับมานอนสองวันเต็ม'], en: ['Go to the shoot', 'The photographer said your eyes told a story. You slept for two full days after.'], ok: { visual: 3, health: -14 } },
+      { th: ['ขอเลื่อน', 'ผู้จัดการถอนหายใจ แล้วโทรหาสตูดิโอ'], en: ['Ask to reschedule', 'The manager sighed and called the studio.'], ok: { health: 8, trust: -3 } } ] },
+  { id: 'seniorerrand', r: [0, 2], rival: 'queen',
+    th: ['กาแฟของรุ่นพี่', 'ยุน ซอราเดินผ่านห้องซ้อม ยื่นบัตรมาให้เธอ บอกว่าอเมริกาโนเย็นสองแก้ว ร้านฝั่งตรงข้าม'],
+    en: ['Coffee for a senior', 'Yoon Seora passes the practice room and hands you a card. Two iced americanos, from the shop across the street.'],
+    c: [
+      { th: ['ไปซื้อ', 'ซอรารับแก้วไปโดยไม่ได้มองหน้า แต่จำได้ว่าเธอเป็นใคร'], en: ['Go and buy them', 'Seora took the cups without looking at you, but she remembered who you were.'], ok: { host_queen: -8, health: -2 } },
+      { th: ['บอกว่ากำลังจะเข้าคลาส', 'ซอราเลิกคิ้ว แล้วเรียกเด็กฝึกอีกคนแทน'], en: ['Say you have class now', 'Seora raised an eyebrow and called another trainee instead.'], ok: { host_queen: 10, skill: 3 } } ] },
+  { id: 'dormfood', r: [0, 2], rival: 'friend',
+    th: ['ไก่ทอดตอนเที่ยงคืน', 'ฮัน ดาบินเคาะประตูห้อง กระซิบว่าสั่งไก่ทอดมาแล้ว ซ่อนไว้ที่ดาดฟ้า พรุ่งนี้เช้ามีชั่งน้ำหนัก'],
+    en: ['Fried chicken at midnight', 'Han Dabin knocks and whispers that the fried chicken is here, hidden on the roof. Weigh-in is tomorrow morning.'],
+    c: [
+      { th: ['ขึ้นไปกินด้วย', 'สองคนนั่งกินบนดาดฟ้าจนกล่องเปล่า ตาชั่งเช้านั้นขึ้นมาครึ่งกิโล'], en: ['Go up and eat', 'You two ate on the roof until the box was empty. The scale was up half a kilo in the morning.'], ok: { health: 6, visual: -2, host_friend: -6 } },
+      { th: ['บอกว่าไม่กิน', 'ดาบินบอกว่าจะเก็บน่องไว้ให้ เธอนอนฟังเสียงท้องร้อง'], en: ['Say no', 'Dabin said she would save you a drumstick. You lay listening to your stomach.'], ok: { visual: 2, health: -3 } } ] },
+];

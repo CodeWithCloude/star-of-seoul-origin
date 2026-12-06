@@ -1,0 +1,93 @@
+/* career phase: map hud, action list, cards over the map, status sheet */
+.career h2{color:var(--gold)}
+.career .chip.danger{border-color:var(--red);color:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+.chip.ap u{width:10px;height:10px;border-radius:50%;background:#ffffff2a;display:inline-block}
+.chip.ap u.on{background:var(--mint);box-shadow:0 0 6px var(--mint)}
+.chip.more{border-color:var(--vio);font-weight:700}
+.timeline{position:relative;height:6px;border-radius:9px;background:#ffffff1c;margin-top:8px}
+.timeline i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--vio))}
+.timeline u{position:absolute;top:-3px;width:3px;height:12px;border-radius:2px;background:var(--gold)}
+.crfoot{display:flex;align-items:center;gap:12px}
+.crfoot>.inf,.crfoot>.hint{flex:1;min-width:0}
+.crfoot .hint{padding:18px 0}
+.endturn{width:auto;flex:none;margin:0;padding:14px 22px}
+.endturn.pulse{animation:pulse 1.4s infinite}
+.cacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
+.cact{display:flex;gap:6px}
+.cact .do{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;text-align:left;border:2px solid var(--pink);background:linear-gradient(180deg,#2a2552,#1c1840)}
+.cact .do:not(:disabled):hover,.cact .play:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.cact .ico{font-size:22px}
+.cact .txt{flex:1;min-width:0}
+.cact .txt b{display:block;font-size:14px}
+.cact .txt small{display:block;color:var(--mut);font-size:12px}
+.cact em{font-style:normal;color:var(--gold);font-weight:700;font-size:13px;white-space:nowrap}
+.cact.shut .do{border:2px dashed #55516e;background:#1a1830;cursor:not-allowed}
+.cact.shut .ico,.cact.shut b{filter:grayscale(1);opacity:.6}
+.cact.shut small.why{color:var(--gold)}
+.cact .play{flex:none;width:74px;border-radius:14px;border:2px solid var(--mint);background:#12382fe6;font-size:18px;line-height:1.1}
+.cact .play small{display:block;font-size:10px;color:var(--mint)}
+
+.cv{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px;background:#07060f}
+.cvbg{position:absolute;inset:0}
+.cvbg .bgimg,.cvbg .bgph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cvbg::after{content:"";position:absolute;inset:0;background:linear-gradient(#07060f22 35%,#07060fd0)}
+.cvbox{position:relative;width:100%;max-width:820px;max-height:74%;overflow:auto;padding:18px 20px;border-radius:18px;background:linear-gradient(180deg,#221e40f0,#151230f5);border:2px solid var(--vio);box-shadow:0 10px 40px #000c;animation:rise .25s ease-out}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.cvbox h3{font-size:20px;color:var(--pink);margin:0 0 6px}
+.cvbox p{margin:6px 0;color:#e6e1fb}
+.cvbox .btn{max-width:320px;margin:12px 0 0 auto}
+.cvbox.bad{border-color:var(--red)}
+.cvbox.great{border-color:var(--gold);box-shadow:0 0 40px #ffd16655}
+.cvbox.talk{padding-left:150px;min-height:150px}
+.cvpic{position:absolute;left:16px;top:16px;width:118px;height:118px;border-radius:16px;object-fit:cover;border:2px solid var(--vio)}
+.cvpic.mepic{background-size:auto 600%;background-position:50% 12.6%}
+.cvbox .who{display:inline-block;padding:2px 14px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--vio));font-weight:700;margin-right:6px}
+.quote{font-size:17px}
+.cvbox .sub{color:var(--mut);font-size:14px}
+.cvbox .note{color:var(--gold);font-size:14px}
+.tag.gold{color:var(--gold);background:#ffd1661f}
+.cvopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cvopts .opt{max-width:none;font-size:15px;padding:10px 14px}
+.odds.o-sure,.odds.o-high{color:var(--mint)}
+.odds.o-low,.odds.o-none{color:var(--red)}
+.emblem{position:relative;width:74px;height:74px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--pink));color:#1a1438;font-size:30px;box-shadow:0 0 30px #ffd16688}
+.emblem b{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:#1a1438;color:var(--gold);font-size:14px;display:grid;place-items:center}
+.cvbox.rank{text-align:center}
+.cvbox.rank .btn{margin:12px auto 0}
+
+.cv.panel{justify-content:center;background:#07060fd9}
+.sheet{position:relative;width:100%;max-width:760px;max-height:100%;overflow:auto}
+.sheet .x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:#ffffff1c;font-weight:700}
+.sheet h3{color:var(--pink);font-size:19px;margin:0 40px 6px 0}
+.sheet h4{color:var(--gold);margin:14px 0 4px;font-size:14px}
+.ladder{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.ladder span{padding:2px 9px;border-radius:99px;background:#ffffff12;color:var(--mut)}
+.ladder .done{color:var(--mint)}
+.ladder .on{background:linear-gradient(90deg,var(--pink),var(--vio));color:#fff;font-weight:700}
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.st{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}
+.st .bar{grid-column:1/3;width:100%}
+.st.danger{color:var(--red)}
+.req{display:inline-block;margin:0 10px 4px 0;color:var(--mut)}
+.req.ok{color:var(--mint)}
+.rvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.rv{display:flex;gap:10px;padding:8px;border-radius:14px;border:1px solid var(--line)}
+.rv img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.rv span,.rv small{display:block;font-size:12px;color:var(--mut)}
+.rv .bar{width:100%}
+.rv .bar em{background:linear-gradient(90deg,var(--gold),var(--red))}
+.rv.hot{border-color:var(--red)}
+.rv.hot small{color:var(--red)}
+.rv.out{opacity:.5;filter:grayscale(1)}
+.log{margin:0;padding:0;list-style:none;font-size:13px;color:#d9d4f5}
+.log small{color:var(--mut);margin-right:6px}
+.endbox .where{color:var(--gold);font-weight:700}
+.bookbox .ends{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+@media(max-width:620px){
+  .crfoot{flex-direction:column;align-items:stretch}
+  .cvbox.talk{padding-left:20px;padding-top:96px}
+  .cvpic{width:72px;height:72px}
+  .cvbox.talk .who{position:absolute;left:100px;top:38px}
+  .cact .play{width:56px}
+}

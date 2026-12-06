@@ -41,5 +41,5 @@ export function mapHtml() {
   </svg>`;
 }
 
-export const endArt = id => (ART.end.includes(id) ? `<img class="hero" src="assets/img/end-${id}.webp" alt="">` : titleArt());
+export const ch1Art = id => (ART.ch1.includes(id) ? `<img class="hero" src="assets/img/ch1-${id}.webp" alt="">` : titleArt());
 export const titleArt = () => (ART.title ? `<img class="hero" src="assets/img/title.webp" alt="">` : `<div class="hero ph"></div>`);

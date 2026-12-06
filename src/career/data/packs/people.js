@@ -1,0 +1,105 @@
+// Event pack: rivals, friends and late-career turns. Format: see src/data/events.js.
+export default [
+  { id: 'miraeoffer', r: [2, 8], rival: 'ace', need: s => !!s.song,
+    th: ['ข้อเสนอจากมีแร', 'คัง มีแรมาเคาะประตูสตูดิโอของเธอ บอกว่าท่อนบริดจ์ของเธอยังไม่ดี และมีทำนองมาให้ลองฟัง'],
+    en: ['An offer from Mirae', 'Kang Mirae knocks on your studio door. Your bridge is not working, she says, and she has a melody for you to hear.'],
+    c: [
+      { th: ['ทำเพลงด้วยกัน', 'สองคนอยู่ในสตูดิโอจนเช้า ชื่อของมีแรอยู่ในเครดิตบรรทัดที่สอง'], en: ['Write together', 'You two stayed in the studio until morning. Mirae is on the second line of the credits.'], ok: { host_ace: -15, songQ: 8 } },
+      { th: ['บอกว่าจะแก้เอง', 'มีแรยักไหล่แล้วเดินออกไป เธอแก้ท่อนนั้นอยู่อีกสามคืน'], en: ['Say you will fix it yourself', 'Mirae shrugged and left. You worked on that part for three more nights.'], ok: { host_ace: 8, songQ: 3 } } ] },
+  { id: 'seoraadvice', r: [2, 5], rival: 'queen',
+    th: ['ห้องแต่งตัวของซอรา', 'ยุน ซอราเรียกเธอเข้าไปในห้องแต่งตัว ปิดประตู แล้วบอกว่าในค่ายนี้ เด็กที่เด่นเร็วเกินไปอยู่ไม่นาน'],
+    en: ['Seora\'s dressing room', 'Yoon Seora calls you into her dressing room, shuts the door, and says kids who shine too fast do not last long at this agency.'],
+    c: [
+      { th: ['บอกว่าจะระวัง', 'ซอราหันกลับไปแต่งหน้าต่อ เดือนนั้นเธอยืนริมเวทีมากขึ้น'], en: ['Say you will be careful', 'Seora turned back to her mirror. That month you stood at the edge of the stage more often.'], ok: { host_queen: -10, pop: -2 } },
+      { th: ['บอกว่าจะทำให้เต็มที่', 'ซอรามองเธอผ่านกระจกนานกว่าที่ควร'], en: ['Say you will give it everything', 'Seora looked at you in the mirror longer than she needed to.'], ok: { host_queen: 12, pop: 3, image: 2 } } ] },
+  { id: 'dabindebut', r: [2, 8], rival: 'friend',
+    th: ['ดาบินยังไม่ได้เดบิวต์', 'ฮัน ดาบินยังเป็นเด็กฝึกอยู่ เธอขอให้ช่วยพูดกับผู้บริหารสักคำ'],
+    en: ['Dabin has not debuted', 'Han Dabin is still a trainee. She asks you to put in a word with the executives.'],
+    c: [
+      { th: ['ไปพูดให้ (ผู้บริหารไว้ใจ)', 'ผู้บริหารให้ดาบินเข้าทดสอบรอบพิเศษ และเธอผ่าน', 'ผู้บริหารบอกว่าอย่าเอาเรื่องเพื่อนมาปนกับงาน'], en: ['Speak for her (executive trust)', 'The executives gave Dabin a special audition, and she passed.', 'The executives told you not to mix friends with work.'], check: ['trust', 45], ok: { flag: 'duo', host_friend: -25, image: 4 }, fail: { trust: -6, host_friend: -10 } },
+      { th: ['บอกว่าช่วยไม่ได้', 'ดาบินบอกว่าเข้าใจ แล้วเลิกทักมาก่อน'], en: ['Say you cannot help', 'Dabin said she understood, and stopped texting first.'], ok: { host_friend: 20 } } ] },
+  { id: 'dabinbetray', r: [2, 8], rival: 'friend', need: s => s.rivals.friend.host >= 50,
+    th: ['บทสัมภาษณ์ของดาบิน', 'ฮัน ดาบินให้สัมภาษณ์ช่องยูทูบ เล่าเรื่องสมัยเด็กฝึก และมีประโยคหนึ่งที่ฟังเหมือนพูดถึงเธอ'],
+    en: ['Dabin\'s interview', 'Han Dabin gives an interview to a video channel about her trainee days. One sentence sounds like it is about you.'],
+    c: [
+      { th: ['โทรหาดาบินเอง (ภาพลักษณ์)', 'คุยกันหนึ่งชั่วโมง ดาบินโพสต์ชี้แจงว่าไม่ได้หมายถึงเธอ', 'ดาบินไม่รับสาย คลิปถูกตัดไปลงทุกที่'], en: ['Call Dabin yourself (image)', 'You talked for an hour. Dabin posted that she did not mean you.', 'Dabin did not pick up. The clip was cut and posted everywhere.'], check: ['image', 40], ok: { host_friend: -20, heat: 3 }, fail: { heat: 12, image: -5 } },
+      { th: ['ให้ค่ายออกแถลง', 'แถลงของค่ายใช้คำว่า "อดีตเด็กฝึก" ดาบินลบรูปคู่ทั้งหมด'], en: ['Let the agency respond', 'The statement used the words "a former trainee". Dabin deleted every photo of you two.'], ok: { host_friend: 15, heat: 6, trust: 2 } } ] },
+  { id: 'reporterdeal', r: [3, 8], rival: 'reporter',
+    th: ['รูปในซอง', 'นักข่าวแบค จูวอนวางซองไว้บนโต๊ะ ข้างในเป็นรูปของเธอ เขาบอกว่าจะไม่ลง ถ้าเธอเล่าเรื่องของเมมเบอร์คนอื่นแทน'],
+    en: ['Photos in an envelope', 'Reporter Baek Juwon puts an envelope on the table with photos of you inside. He will not run them, he says, if you give him a story about another member.'],
+    c: [
+      { th: ['ปฏิเสธ', 'รูปถูกลงในเช้าวันจันทร์ เป็นรูปเธอกินข้าวกับครอบครัว'], en: ['Refuse', 'The photos ran on Monday morning. They showed you eating with your family.'], ok: { heat: 10, image: 4 } },
+      { th: ['เล่าให้ฟังเรื่องหนึ่ง', 'รูปของเธอไม่เคยถูกลง ข่าวของเมมเบอร์อีกคนออกในสัปดาห์เดียวกัน'], en: ['Give him one story', 'Your photos never ran. A story about another member came out that same week.'], ok: { heat: -8, image: -8, host_ace: 10 } } ] },
+  { id: 'reporterinterview', r: [3, 8], rival: 'reporter',
+    th: ['สัมภาษณ์พิเศษ', 'แบค จูวอนขอสัมภาษณ์เธอตัวต่อตัวหนึ่งชั่วโมง ไม่มีผู้จัดการนั่งด้วย'],
+    en: ['An exclusive', 'Baek Juwon asks for a one-hour interview with you alone, no manager in the room.'],
+    c: [
+      { th: ['ให้สัมภาษณ์ (ไหวพริบ)', 'เธอตอบทุกคำถามโดยไม่ให้ประโยคไหนตัดไปพาดหัวได้ บทความออกมาดี', 'คำตอบหนึ่งถูกตัดเหลือครึ่งประโยคแล้วเอาไปพาดหัว'], en: ['Do the interview (savvy)', 'You answered everything without giving him one sentence to cut into a headline. The piece came out well.', 'One answer was cut to half a sentence and made the headline.'], check: ['savvy', 45], ok: { host_reporter: -20, pop: 5 }, fail: { host_reporter: 10, heat: 8 } },
+      { th: ['ปฏิเสธ', 'เขาเขียนว่าเธอปฏิเสธการให้สัมภาษณ์'], en: ['Decline', 'He wrote that you declined to be interviewed.'], ok: { host_reporter: 8 } } ] },
+  { id: 'juniorask', r: [4, 8], rival: 'junior',
+    th: ['รุ่นน้องขอให้สอน', 'ซอ อาอิน เด็กใหม่ที่ทั้งค่ายพูดถึง ยืนรอหน้าห้องซ้อมของเธอ ขอให้สอนท่าหมุนที่เธอทำในเวทีปลายปี'],
+    en: ['A junior asks for a lesson', 'Seo Ain, the newcomer the whole agency talks about, waits outside your practice room and asks you to teach her the turn you did at the year-end stage.'],
+    c: [
+      { th: ['สอนให้', 'อาอินทำได้ในครึ่งชั่วโมง และโค้งให้เธอเก้าสิบองศา'], en: ['Teach her', 'Ain got it in half an hour and bowed to you at ninety degrees.'], ok: { host_junior: -15, image: 4, health: -4 } },
+      { th: ['บอกว่าไม่มีเวลา', 'อาอินไปเรียนจากคลิปของเธอเอง แล้วทำได้ดีกว่า'], en: ['Say you have no time', 'Ain learned it from your clips, and did it better.'], ok: { host_junior: 10 } } ] },
+  { id: 'juniorcopy', r: [4, 8], rival: 'junior',
+    th: ['คอนเซปต์ที่คุ้นตา', 'ทีเซอร์เดบิวต์ของซอ อาอินออกมา สีผม ชุด และท่าเปิด เหมือนคัมแบ็กของเธอเมื่อสองปีก่อน'],
+    en: ['A familiar concept', 'Seo Ain\'s debut teaser is out. The hair color, the outfit and the opening pose match your comeback from two years ago.'],
+    c: [
+      { th: ['ปล่อยไป', 'แฟนของเธอโกรธแทน แต่เธอไม่พูดอะไร คนนอกชมว่าเธอใจกว้าง'], en: ['Let it go', 'Your fans were angry for you, but you said nothing. Outsiders called you generous.'], ok: { image: 3, pop: -3 } },
+      { th: ['พูดถึงในไลฟ์ (ไหวพริบ)', 'เธอบอกว่าดีใจที่มีคนชอบคอนเซปต์นั้น คนดูเข้าใจเองว่าหมายถึงอะไร', 'คำพูดของเธอถูกมองว่ารังแกรุ่นน้อง'], en: ['Mention it on stream (savvy)', 'You said you were glad someone liked that concept. Viewers understood what you meant.', 'Your words were taken as bullying a junior.'], check: ['savvy', 45], ok: { pop: 4, host_junior: 5 }, fail: { heat: 10, image: -5, host_junior: 15 } } ] },
+  { id: 'managerquit', r: [2, 8],
+    th: ['ผู้จัดการจะลาออก', 'ผู้จัดการที่ขับรถให้เธอมาตั้งแต่วันเดบิวต์บอกว่าเดือนนี้เป็นเดือนสุดท้าย เงินเดือนของเขาไม่ขึ้นมาสี่ปี'],
+    en: ['Your manager is leaving', 'The manager who has driven you since debut day says this is his last month. His pay has not gone up in four years.'],
+    c: [
+      { th: ['ขอให้ค่ายขึ้นเงินเดือนเขา (ผู้บริหารไว้ใจ)', 'ผู้บริหารยอม ผู้จัดการไม่พูดอะไร แต่เช้าวันต่อมามีกาแฟวางรอในรถ', 'ผู้บริหารบอกว่าศิลปินไม่ควรยุ่งเรื่องเงินเดือนพนักงาน'], en: ['Ask the agency to raise his pay (executive trust)', 'The executives agreed. He said nothing, but the next morning coffee was waiting in the van.', 'The executives said artists should stay out of staff salaries.'], check: ['trust', 40], ok: { trust: -3, health: 8, image: 3 }, fail: { trust: -8 } },
+      { th: ['อวยพรให้เขา', 'ผู้จัดการคนใหม่จำตารางของเธอผิดสองครั้งในสัปดาห์แรก'], en: ['Wish him well', 'The new manager got your schedule wrong twice in the first week.'], ok: { health: -4, savvy: 3 } } ] },
+  { id: 'disband', r: [2, 3], t: [30, 48],
+    th: ['ประชุมด่วน', 'ผู้บริหารเรียกทั้งวงเข้าห้องประชุม บอกว่ายอดขายไม่ถึงเป้ามาสามอัลบั้ม ค่ายจะยุบวง'],
+    en: ['An urgent meeting', 'The executives call the whole group in. Sales have missed target for three albums, and the agency will disband the group.'],
+    c: [
+      { th: ['ยอมรับ', 'ทั้งวงกินข้าวด้วยกันมื้อสุดท้ายที่ร้านหน้าหอ'], en: ['Accept it', 'The group ate one last meal together at the place outside the dorm.'], ok: { ending: 'disband' } },
+      { th: ['ขอทำงานเดี่ยวต่อ', 'ค่ายให้ห้องซ้อมเล็กสุดในตึก และงบครึ่งหนึ่งของที่เคยได้'], en: ['Ask to continue solo', 'The agency gave you the smallest practice room and half the budget.'], ok: { pop: -8, trust: -5, skill: 3 } } ] },
+  { id: 'trainerjob', r: [2, 4], t: [28, 48],
+    th: ['ตำแหน่งครู', 'ผู้อำนวยการฝ่ายฝึกบอกว่าเด็กฝึกรุ่นใหม่ฟังเธอมากกว่าครูคนไหน และเสนอตำแหน่งครูประจำให้'],
+    en: ['A teaching post', 'The training director says the new trainees listen to you more than to any teacher, and offers you a full-time teaching post.'],
+    c: [
+      { th: ['รับตำแหน่ง', 'เธอวางไมค์ และหยิบรายชื่อเด็กฝึกขึ้นมาแทน'], en: ['Take the post', 'You put down the microphone and picked up the trainee roster.'], ok: { ending: 'trainer' } },
+      { th: ['บอกว่ายังอยากอยู่บนเวที', 'ผู้อำนวยการบอกว่าข้อเสนอนี้ไม่มีวันหมดอายุ'], en: ['Say you still want the stage', 'The director said the offer has no expiry date.'], ok: { pop: 2 } } ] },
+  { id: 'abroad', r: [0, 4], t: [14, 48],
+    th: ['จดหมายตอบรับ', 'วิทยาลัยดนตรีในต่างประเทศที่เธอสมัครไว้เล่น ๆ ส่งจดหมายตอบรับมาพร้อมทุนเต็มจำนวน'],
+    en: ['An acceptance letter', 'The music college abroad you applied to on a whim sends an acceptance letter with a full scholarship.'],
+    c: [
+      { th: ['ไปเรียน', 'เธอยกเลิกสัญญา และจองตั๋วเที่ยวเดียว'], en: ['Go', 'You ended your contract and booked a one-way ticket.'], ok: { ending: 'abroad' } },
+      { th: ['เก็บจดหมายไว้ในลิ้นชัก', 'เธอยังอ่านจดหมายฉบับนั้นซ้ำเป็นบางคืน'], en: ['Put the letter in a drawer', 'Some nights you still reread that letter.'], ok: { skill: 3 } } ] },
+  { id: 'wedding', r: [3, 8], t: [36, 48],
+    th: ['คำถามที่โต๊ะอาหาร', 'คนที่เธอคบมาเงียบ ๆ สี่ปีวางกล่องเล็ก ๆ ไว้ข้างจานข้าว'],
+    en: ['A question at dinner', 'The person you have quietly dated for four years sets a small box beside your plate.'],
+    c: [
+      { th: ['ตอบตกลง แล้วประกาศพักงาน', 'เธอเขียนจดหมายถึงแฟนคลับด้วยมือ ถ่ายรูปลงเองโดยไม่ผ่านค่าย'], en: ['Say yes and announce a break', 'You wrote the letter to your fans by hand and posted the photo yourself, not through the agency.'], ok: { ending: 'wedding' } },
+      { th: ['ขอเวลาอีกหน่อย', 'กล่องนั้นถูกเก็บกลับเข้ากระเป๋าเสื้อ อาหารมื้อนั้นเย็นหมด'], en: ['Ask for a little more time', 'The box went back into a coat pocket. Dinner went cold.'], ok: { health: -3, pop: 2 } } ] },
+  { id: 'lawsuit', r: [2, 8], need: s => s.stats.trust < 30 && !s.flags.ownLabel,
+    th: ['สัญญาที่ไม่เป็นธรรม', 'ทนายอ่านสัญญาของเธอแล้วบอกว่ามีสามข้อที่ศาลน่าจะตัดสินให้เป็นโมฆะ ถ้าเธอกล้าฟ้องค่าย'],
+    en: ['An unfair contract', 'A lawyer reads your contract and says a court would likely void three clauses, if you dare to sue the agency.'],
+    c: [
+      { th: ['ยื่นฟ้อง (ภาพลักษณ์)', 'คนทั่วไปอยู่ข้างเธอ ศาลตัดสินให้เธอชนะในแปดเดือน', 'ค่ายปล่อยข่าวก่อน ไม่มีรายการไหนกล้าจ้างเธอระหว่างคดี'], en: ['File the suit (image)', 'The public took your side. The court ruled for you in eight months.', 'The agency got its story out first. No show dared book you during the case.'], check: ['image', 50], ok: { ending: 'freedom' }, fail: { ending: 'blacklist' } },
+      { th: ['ไม่ฟ้อง', 'เธอถ่ายสำเนาสัญญาเก็บไว้ แล้วกลับไปทำงาน'], en: ['Do not sue', 'You kept a copy of the contract and went back to work.'], ok: { trust: 4 } } ] },
+  { id: 'reunion', r: [2, 8], t: [20, 48],
+    th: ['เพื่อนที่ถูกคัดออก', 'เด็กฝึกรุ่นเดียวกันที่ถูกคัดออกเมื่อหลายปีก่อนส่งข้อความมาชวนกินข้าว ตอนนี้เธอเป็นพยาบาล'],
+    en: ['The one who was cut', 'A trainee from your batch who was cut years ago texts to invite you to dinner. She is a nurse now.'],
+    c: [
+      { th: ['ไป', 'สองคนกินหมูย่างจนร้านปิด ไม่มีใครพูดเรื่องงาน'], en: ['Go', 'You two ate grilled pork until the place closed. Nobody talked about work.'], ok: { health: 6, image: 3 } },
+      { th: ['บอกว่าตารางไม่ว่าง', 'เธอตอบกลับมาว่าไม่เป็นไร ไว้คราวหน้า'], en: ['Say your schedule is full', 'She replied that it was fine, maybe next time.'], ok: { pop: 1, health: -2 } } ] },
+  { id: 'mentor', r: [5, 8],
+    th: ['เก้าอี้กรรมการ', 'รายการเซอร์ไววัลฤดูกาลใหม่เชิญเธอเป็นกรรมการ เธอต้องบอกเด็กฝึกบางคนต่อหน้ากล้องว่าไม่ผ่าน'],
+    en: ['The judge\'s chair', 'A new season of the survival show invites you to judge. You will have to tell some trainees on camera that they are out.'],
+    c: [
+      { th: ['รับ (ไหวพริบ)', 'เธอบอกข้อเสียทีละข้อพร้อมวิธีแก้ เด็กที่ตกรอบโค้งขอบคุณ', 'ประโยคหนึ่งของเธอทำเด็กฝึกร้องไห้ และกลายเป็นคลิปที่ถูกแชร์มากที่สุดของรายการ'], en: ['Accept (savvy)', 'You named each flaw with a way to fix it. The eliminated trainees bowed and thanked you.', 'One sentence of yours made a trainee cry, and it became the most shared clip of the show.'], check: ['savvy', 50], ok: { pop: 8, image: 4 }, fail: { image: -5, heat: 6 } },
+      { th: ['ปฏิเสธ', 'เธอดูรายการนั้นจากโซฟาที่บ้าน'], en: ['Decline', 'You watched the show from your sofa.'], ok: { health: 4 } } ] },
+  { id: 'anniversary', r: [2, 8], t: [40, 48],
+    th: ['ครบรอบสิบปี', 'อีกสองเดือนจะครบสิบปีที่เธอเดบิวต์ แฟนคลับขอคอนเสิร์ต ค่ายบอกว่าไม่มีงบ'],
+    en: ['Ten years', 'In two months it will be ten years since your debut. Fans ask for a concert. The agency says there is no budget.'],
+    c: [
+      { th: ['ออกเงินจัดเอง 100', 'ฮอลล์เล็กเต็มทุกที่นั่ง เธอร้องเพลงเดบิวต์ปิดท้าย'], en: ['Pay for it yourself, 100', 'The small hall was full. You closed with your debut song.'], req: { money: 100 }, ok: { money: -100, pop: 10, image: 5 } },
+      { th: ['ไลฟ์จากห้องซ้อมเก่า', 'เธอนั่งพื้นห้องซ้อมชั้นสาม ร้องเพลงกับกีตาร์ตัวเดียว'], en: ['Stream from the old practice room', 'You sat on the third-floor practice room floor and sang with one guitar.'], ok: { pop: 4, image: 3 } } ] },
+];
